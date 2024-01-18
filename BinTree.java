@@ -7,10 +7,19 @@ public class BinTree {
 
     public BinTree(String[] a) {
         //Each String in the array a is a binary sequence (contains only 0’s and 1’s) representing a codeword. The codeword stored in a[i] corresponds to the alphabet symbol ci
+        //first check if the array is valid
+        //can be brute forced by going through the array which is O(n^2)
+        //can be done by sorting which is O(L*nlog(n)) where L is the length of the longest bitstring
+        //best solution is doing it while building the tree O(L*n)
+        //[0,00] for 00 you encounter a leaf
+        //[00,0] for 0 you encounter an internal node
+        
+        
+        
         root.data = null;               //pitfall prevention: is this a level order binary tree [check topic 3 notes for definition](full/proper binary tree according to chat) 
                                         //representation that uses 'X' at a[i]? should be, to make the '2*i' stuff simpler. Let's assume so
-        root.left = TNode(a[2 * i], TNode(),);
-        root.right = TNode(a[2 * i + 1],,);
+        root.left = BinTree(a, 0);
+        root.right = BinTree(a, );
             
     }                                
 
@@ -44,8 +53,8 @@ public class BinTree {
     }
 
     private TNode BinTree(String[] a, int i){
-        if (i == a.length()) {
-            return;
+        if (i == a.length) {
+            return null;
         }
             return TNode(a[i], BinTree(a, 2 * i), BinTree(a, 2 * i + 1));
     }
