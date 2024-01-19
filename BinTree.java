@@ -31,6 +31,17 @@ public class BinTree {
             }
         }
             
+        a = ['0','10','110','111']
+
+foreach code in a
+	foreach j in code.length
+		if 0
+			create node
+			
+		
+	
+
+
     }                                
 
     public ArrayList<String> decode(String s) {
