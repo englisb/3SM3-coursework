@@ -2,6 +2,8 @@ package lab1;
 
 import java.util.ArrayList;
 
+import org.w3c.dom.Node;
+
 public class BinTree {
     private TNode root;
 
@@ -16,10 +18,18 @@ public class BinTree {
         
         
         
-        root.data = null;               //pitfall prevention: is this a level order binary tree [check topic 3 notes for definition](full/proper binary tree according to chat) 
+        root = new Node();               //pitfall prevention: is this a level order binary tree [check topic 3 notes for definition](full/proper binary tree according to chat) 
                                         //representation that uses 'X' at a[i]? should be, to make the '2*i' stuff simpler. Let's assume so
-        root.left = BinTree(a, 0);
-        root.right = BinTree(a, );
+        TNode curr = root;
+        for (String bString : a) {
+            for (char c : bString.toCharArray()) {
+                if (c == '0') {
+                    if (curr.left == null) {
+                        curr.left = new TNode()
+                    }
+                }
+            }
+        }
             
     }                                
 
