@@ -25,19 +25,23 @@ public class BinTree {
             for (char c : bString.toCharArray()) {
                 if (c == '0') {
                     if (curr.left == null) {
-                        curr.left = new TNode()
+                        curr.left = new TNode();
                     }
+
+                }
+                else{
+                    
                 }
             }
         }
             
-        a = ['0','10','110','111']
+        /* a = ['0','10','110','111']
 
-foreach code in a
-	foreach j in code.length
-		if 0
-			create node
-			
+        foreach code in a
+            foreach j in code.length
+                if 0
+                    create node
+		*/
 		
 	
 
