@@ -2,12 +2,10 @@ package lab1;
 
 import java.util.ArrayList;
 
-import lab1.TNode;
-
 public class BinTree {
     private TNode root;
 
-    public BinTree(String[] a) {
+    public BinTree(String[] a) throws IllegalArgumentException {
         //Each String in the array a is a binary sequence (contains only 0’s and 1’s) representing a codeword. The codeword stored in a[i] corresponds to the alphabet symbol ci
         //first check if the array is valid
         //can be brute forced by going through the array which is O(n^2)
@@ -18,7 +16,7 @@ public class BinTree {
         
                                         
         TNode curr = root;
-        Exception IllegalArgumentException;
+        IllegalArgumentException prefVio = new IllegalArgumentException("Prefix condition violated!"), binVio = new IllegalArgumentException("Invalid argument!");
         char[] bString;
         int c;          
         for (int i = 0; i < a.length; i++) {
@@ -34,7 +32,7 @@ public class BinTree {
                         curr.left.data = "c" + i;   //i should be a string 0 or 1, pitfall prevention
                     }
                     else if(curr.left.data != null)         //following a backtrack, if a child node exists on the left it should be internal. if not prefix free is violated
-                        throw IllegalArgumentException;
+                        throw prefVio;
                     
                     curr = curr.left;
                 }
@@ -43,25 +41,16 @@ public class BinTree {
                         curr.right = new TNode(null, null, null);
                     }
                     else if(curr.right.data != null)
-                        throw IllegalArgumentException;
+                        throw prefVio;
 
                     curr = curr.right;
                 }
                 else      //if one of the characters in the string is not a 0 or 1 its invalid
-                    throw IllegalArgumentException;
+                    throw binVio;
 
                 i++;
             }
         }
-            
-        /* a = ['0','10','110','111']
-
-        foreach code in a
-            foreach j in code.length
-                if 0
-                    create node
-		*/
-
     }    
 
     public void printTree() {
@@ -161,12 +150,15 @@ public class BinTree {
                 foundCharAndBString[1] = bString;
             return foundCharAndBString;
         }
+
+        return foundCharAndBString;
     }
     
-    public ArrayList<String> decode(String s) {
-        ArrayList<String> strDecode;
+    public ArrayList<String> decode(String s) throws IllegalArgumentException {
+        ArrayList<String> strDecode = new ArrayList<String>();
         String ci;
         TNode curr = root;
+        IllegalArgumentException ex = new IllegalArgumentException();
 
         //need base case for when tree is one node
 
@@ -187,8 +179,9 @@ public class BinTree {
                 }
                 else
                     continue;
-            } catch (Exception e) {
-                throw IllegalArgumentException;
+            } 
+            catch (Exception e) {
+                throw ex;
             }
         }
 
