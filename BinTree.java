@@ -2,12 +2,9 @@ package lab1;
 
 import java.util.ArrayList;
 
-import org.w3c.dom.Node;
-
 import lab1.TNode;
 
 public class BinTree {
-    private static final Exception IllegalArgumentException = null;
     private TNode root;
 
     public BinTree(String[] a) {
@@ -19,26 +16,41 @@ public class BinTree {
         //[0,00] for 00 you encounter a leaf
         //[00,0] for 0 you encounter an internal node
         
-        for (String bString : a){
-            try {
-                int (bString)
-            } catch (Exception e) {
-                // TODO: handle exception
-            }
-        }
                                         
         TNode curr = root;
-        for (String bString : a) {
-            for (char c : bString.toCharArray()) {
-                if (c == '0') {
-                    if (curr.left == null) {
-                        curr.left = new TNode();
-                    }
+        Exception IllegalArgumentException;
+        char[] bString;
+        int c;          
+        for (int i = 0; i < a.length; i++) {
+            bString = a[i].toCharArray();
 
-                }
-                else{
+            for (int l = 0; l < a[i].length(); l++) {
+                c = bString[l];     //typecasts the bit char 0 or 1 to its ascii since c declared as int
+                
+                if (c == 48) {          //ascii for 0
+                    if (curr.left == null) {
+                        curr.left = new TNode(null, null, null);
+                        if(l == bString.length)
+                        curr.left.data = "c" + i;   //i should be a string 0 or 1, pitfall prevention
+                    }
+                    else if(curr.left.data != null)         //following a backtrack, if a child node exists on the left it should be internal. if not prefix free is violated
+                        throw IllegalArgumentException;
                     
+                    curr = curr.left;
                 }
+                else if (c == 49) {     //ascii for 1
+                    if (curr.right == null) {
+                        curr.right = new TNode(null, null, null);
+                    }
+                    else if(curr.right.data != null)
+                        throw IllegalArgumentException;
+
+                    curr = curr.right;
+                }
+                else      //if one of the characters in the string is not a 0 or 1 its invalid
+                    throw IllegalArgumentException;
+
+                i++;
             }
         }
             
@@ -49,20 +61,8 @@ public class BinTree {
                 if 0
                     create node
 		*/
-		
-	
 
-
-    }
-    
-    private TNode BinTreeRecur(String[] a, int i){
-        if (i == a.length) {
-            return null;
-        }
-            return TNode(a[i], BinTreeRecur(a, 2 * i), BinTreeRecur(a, 2 * i + 1));
-    }
-
-    
+    }    
 
     public void printTree() {
         printTree(root);

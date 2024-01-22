@@ -1,7 +1,6 @@
 package lab1;
 
 // Test.java
-//chatgpt generated
 import java.util.ArrayList;
 import java.util.Arrays;
 
