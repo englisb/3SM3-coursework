@@ -4,7 +4,10 @@ import java.util.ArrayList;
 
 import org.w3c.dom.Node;
 
+import lab1.TNode;
+
 public class BinTree {
+    private static final Exception IllegalArgumentException = null;
     private TNode root;
 
     public BinTree(String[] a) {
@@ -50,47 +53,31 @@ public class BinTree {
 	
 
 
-    }                                
-
-    public ArrayList<String> decode(String s) {
-        ArrayList<String> strDecode;
-
-        if(true){//loop through each char
-            strDecode.add(decodeRecur(s[i], root));
-        }
     }
-
-    private String[] decodeRecur(String c, String bString, TNode t) {
-        String[] foundCharAndBString = {"", ""}; //0 will be the character at the leaf, 1 will be the bitstring
-        if(t == null)
+    
+    private TNode BinTreeRecur(String[] a, int i){
+        if (i == a.length) {
             return null;
-
-        foundCharAndBString = decodeRecur(c, bString + "0", t.left);
-        
-        if(t.data == c || foundCharAndBString[0] == c){
-            foundCharAndBString[0] = c;
-            if(bString.length() > foundCharAndBString[1].length())
-                foundCharAndBString[1] = bString;
-            return foundCharAndBString;
         }
-        
-        foundCharAndBString = decodeRecur(c, bString + "1", t.right);
-        
-        if(t.data == c || foundCharAndBString[0] == c){
-            foundCharAndBString[0] = c;
-            if(bString.length() > foundCharAndBString[1].length())
-                foundCharAndBString[1] = bString;
-            return foundCharAndBString;
-        }
-
-
-        if(true){//loop through each char
-            
-        }
+            return TNode(a[i], BinTreeRecur(a, 2 * i), BinTreeRecur(a, 2 * i + 1));
     }
+
+    
 
     public void printTree() {
         printTree(root);
+    }
+
+    private void printTree(TNode t) {
+        // your printTree method code here
+        if (t != null) {
+            printTree(t.left);
+            if (t.data == null)
+                System.out.print("I ");
+            else
+                System.out.print(t.data + " ");
+            printTree(t.right);
+        }
     }
 
     public void optimize() {
@@ -143,30 +130,97 @@ public class BinTree {
     }
 
     public String encode(ArrayList<String> a) {
-        // your encode method code here
+        String encodeString = "";
+
+        for (String ci : a) {
+            encodeString += (encodeRecur(ci, "", root)[1]);
+        }
+
+        return encodeString;
+    }
+
+    private String[] encodeRecur(String c, String bString, TNode t) {
+        String[] foundCharAndBString = {"", ""}; //0 will be the character at the leaf, 1 will be the bitstring
+        if(t == null)
+            return null;
+
+        foundCharAndBString = encodeRecur(c, bString + "0", t.left);
+        
+        if(t.data == c || foundCharAndBString[0] == c){
+            foundCharAndBString[0] = c;
+            if(bString.length() > foundCharAndBString[1].length())      //if the bString in this recursive call is larger than the bString returned we use that one
+                foundCharAndBString[1] = bString;
+            return foundCharAndBString;
+        }
+        
+        foundCharAndBString = encodeRecur(c, bString + "1", t.right);
+        
+        if(t.data == c || foundCharAndBString[0] == c){
+            foundCharAndBString[0] = c;
+            if(bString.length() > foundCharAndBString[1].length())
+                foundCharAndBString[1] = bString;
+            return foundCharAndBString;
+        }
+    }
+    
+    public ArrayList<String> decode(String s) {
+        ArrayList<String> strDecode;
+        String ci;
+        TNode curr = root;
+
+        //need base case for when tree is one node
+
+
+        for (char bit : s.toCharArray()) {
+            if (bit == '0') {
+                curr = curr.left;
+            }
+            else
+                curr = curr.right;
+
+            ci = decodeRecur(curr);
+            try {
+                if (ci.contains("c")) {
+                    strDecode.add(Character.toString(bit));
+                    curr = root;
+                    continue;
+                }
+                else
+                    continue;
+            } catch (Exception e) {
+                throw IllegalArgumentException;
+            }
+        }
+
+        return strDecode;
+    }
+
+    private String decodeRecur(TNode t) {
+        if(t == null)
+            return null;
+        return t.data;
     }
 
     public String toString() {
-        // your toString method code here
-        return "";
-    }
+        String codewords = "";
+        toStringRecur(root, "", codewords);
 
-    private TNode BinTree(String[] a, int i){
-        if (i == a.length) {
-            return null;
-        }
-            return TNode(a[i], BinTree(a, 2 * i), BinTree(a, 2 * i + 1));
+        codewords += " ";
+        return codewords;        
     }
+    
+    private String toStringRecur(TNode t, String word, String codewords){   //word is the string that contains the 0s and 1s of the path so far
+        if (t == null)
+            return codewords;
+        
+        codewords = toStringRecur(t.left, word + "0", codewords);
 
-    private void printTree(TNode t) {
-        // your printTree method code here
-        if (t != null) {
-            printTree(t.left);
-            if (t.data == null)
-                System.out.print("I ");
-            else
-                System.out.print(t.data + " ");
-            printTree(t.right);
-        }
+        //following a return due to a null node, check if at a leaf
+        if(t.left == null && t.right == null)
+            codewords += word;        //adds the correct word bc if you go into a node that doesnt exist, immediately return as have the word before 0 or 1 was added
+        
+        codewords = toStringRecur(t.right, word + '1', codewords);
+
+        return codewords;
     }
 }
