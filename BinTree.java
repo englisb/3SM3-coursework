@@ -16,10 +16,14 @@ public class BinTree {
         //[0,00] for 00 you encounter a leaf
         //[00,0] for 0 you encounter an internal node
         
-        
-        
-        root = new Node();               //pitfall prevention: is this a level order binary tree [check topic 3 notes for definition](full/proper binary tree according to chat) 
-                                        //representation that uses 'X' at a[i]? should be, to make the '2*i' stuff simpler. Let's assume so
+        for (String bString : a){
+            try {
+                int (bString)
+            } catch (Exception e) {
+                // TODO: handle exception
+            }
+        }
+                                        
         TNode curr = root;
         for (String bString : a) {
             for (char c : bString.toCharArray()) {
@@ -49,7 +53,40 @@ public class BinTree {
     }                                
 
     public ArrayList<String> decode(String s) {
-        // your decode method code here
+        ArrayList<String> strDecode;
+
+        if(true){//loop through each char
+            strDecode.add(decodeRecur(s[i], root));
+        }
+    }
+
+    private String[] decodeRecur(String c, String bString, TNode t) {
+        String[] foundCharAndBString = {"", ""}; //0 will be the character at the leaf, 1 will be the bitstring
+        if(t == null)
+            return null;
+
+        foundCharAndBString = decodeRecur(c, bString + "0", t.left);
+        
+        if(t.data == c || foundCharAndBString[0] == c){
+            foundCharAndBString[0] = c;
+            if(bString.length() > foundCharAndBString[1].length())
+                foundCharAndBString[1] = bString;
+            return foundCharAndBString;
+        }
+        
+        foundCharAndBString = decodeRecur(c, bString + "1", t.right);
+        
+        if(t.data == c || foundCharAndBString[0] == c){
+            foundCharAndBString[0] = c;
+            if(bString.length() > foundCharAndBString[1].length())
+                foundCharAndBString[1] = bString;
+            return foundCharAndBString;
+        }
+
+
+        if(true){//loop through each char
+            
+        }
     }
 
     public void printTree() {
@@ -59,13 +96,50 @@ public class BinTree {
     public void optimize() {
         // your optimize method code here
     }
-
-    public ArrayList<String> getCodewords() {
-        // your getCodewords method code here
+    
+    public ArrayList<String> getCodewords(){
+        
+        ArrayList<String> codewords = new ArrayList<String>();
+        getCodewordsRecur(root, "", codewords);
+        return codewords;        
     }
+    
+    private ArrayList<String> getCodewordsRecur(TNode t, String word, ArrayList<String> codewords){   //word is the string that contains the 0s and 1s of the path so far
+        if (t == null)
+            return codewords;
+        
+        codewords = getCodewordsRecur(t.left, word + '0', codewords);
+
+        //following a return due to a null node, check if at a leaf
+        if(t.left == null && t.right == null)
+            codewords.add(word);        //adds the correct word bc if you go into a node that doesnt exist, immediately return as have the word before 0 or 1 was added
+        
+        codewords = getCodewordsRecur(t.right, word + '1', codewords);
+
+        return codewords;
+    }
+    
 
     public String[] toArray() {
-        // your toArray method code here
+        ArrayList<TNode> nodeList = new ArrayList<TNode>();
+        TNode t;
+        nodeList.add(null);
+        nodeList.add(root);
+        
+        for(int i = 1; i < nodeList.size(); i++){
+            t = nodeList.get(i);
+            if(t == null)
+                continue;
+            nodeList.add(t.left);
+            nodeList.add(t.right);
+        }
+
+        String[] treeAsArr = new String[nodeList.size()];
+        for(int i = 0; i < nodeList.size(); i++){
+            treeAsArr[i] = nodeList.get(i).data;
+        }
+
+        return treeAsArr;
     }
 
     public String encode(ArrayList<String> a) {
