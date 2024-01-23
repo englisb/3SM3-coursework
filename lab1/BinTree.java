@@ -113,16 +113,20 @@ public class BinTree {
             nodeList.add(t.right);
         }
 
-        String[] treeAsArr = new String[nodeList.size()];
+        String[] treeAsArr = new String[nodeList.size() + 1];
         treeAsArr[0] = null;
-        for(int i = 1; i < nodeList.size(); i++){
+        
+        for(int i = 0; i < nodeList.size(); i++){
             if(nodeList.get(i) == null)
-                treeAsArr[i] = null;
+                treeAsArr[i + 1] = null;
             else if(nodeList.get(i).left != null && nodeList.get(i).right != null)
-                treeAsArr[i] = "I";
+                treeAsArr[i + 1] = "I";
             else
-                treeAsArr[i] = nodeList.get(i).data;
+                treeAsArr[i + 1] = nodeList.get(i).data;
         }
+
+        /*Output: [null, I, c0, I, null, null, c1, c2, null, null, null, null]
+        Expect: [null, I, c0, I, null, null, c1, c2] FIX THE 4 NULLS*/
 
         return treeAsArr;
     }
