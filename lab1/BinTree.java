@@ -16,12 +16,13 @@ public class BinTree {
         
         root = new TNode(null, null, null);
         
-        TNode curr = root;
+        TNode curr;
         IllegalArgumentException prefVio = new IllegalArgumentException("Prefix condition violated!"), binVio = new IllegalArgumentException("Invalid argument!");
         char[] bString;
         int c;          
         for (int i = 0; i < a.length; i++) {        //i is the index of the bitstring we are checking
             bString = a[i].toCharArray();
+            curr = root;
 
             for (int l = 0; l < a[i].length(); l++) {   //l is the index for which bit we are checking
                 c = bString[l];     //typecasts the bit char 0 or 1 to its ascii since c declared as int
@@ -40,6 +41,8 @@ public class BinTree {
                 else if (c == 49) {     //ascii for 1
                     if (curr.right == null) {
                         curr.right = new TNode(null, null, null);
+                        if(l == bString.length - 1)
+                            curr.right.data = "c" + i;
                     }
                     else if(curr.right.data != null)
                         throw prefVio;
@@ -99,20 +102,26 @@ public class BinTree {
     public String[] toArray() {
         ArrayList<TNode> nodeList = new ArrayList<TNode>();
         TNode t;
-        nodeList.add(null);
+        //nodeList.add(null);
         nodeList.add(root);
         
-        for(int i = 1; i < nodeList.size(); i++){
+        for(int i = 0; i < nodeList.size(); i++){
             t = nodeList.get(i);
-            if(t == null)
+            if(t == null && t != root)
                 continue;
             nodeList.add(t.left);
             nodeList.add(t.right);
         }
 
         String[] treeAsArr = new String[nodeList.size()];
-        for(int i = 0; i < nodeList.size(); i++){
-            treeAsArr[i] = nodeList.get(i).data;
+        treeAsArr[0] = null;
+        for(int i = 1; i < nodeList.size(); i++){
+            if(nodeList.get(i) == null)
+                treeAsArr[i] = null;
+            else if(nodeList.get(i).left != null && nodeList.get(i).right != null)
+                treeAsArr[i] = "I";
+            else
+                treeAsArr[i] = nodeList.get(i).data;
         }
 
         return treeAsArr;
