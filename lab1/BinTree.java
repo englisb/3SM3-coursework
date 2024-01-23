@@ -14,22 +14,23 @@ public class BinTree {
         //[0,00] for 00 you encounter a leaf
         //[00,0] for 0 you encounter an internal node
         
-                                        
+        root = new TNode(null, null, null);
+        
         TNode curr = root;
         IllegalArgumentException prefVio = new IllegalArgumentException("Prefix condition violated!"), binVio = new IllegalArgumentException("Invalid argument!");
         char[] bString;
         int c;          
-        for (int i = 0; i < a.length; i++) {
+        for (int i = 0; i < a.length; i++) {        //i is the index of the bitstring we are checking
             bString = a[i].toCharArray();
 
-            for (int l = 0; l < a[i].length(); l++) {
+            for (int l = 0; l < a[i].length(); l++) {   //l is the index for which bit we are checking
                 c = bString[l];     //typecasts the bit char 0 or 1 to its ascii since c declared as int
                 
                 if (c == 48) {          //ascii for 0
                     if (curr.left == null) {
                         curr.left = new TNode(null, null, null);
-                        if(l == bString.length)
-                        curr.left.data = "c" + i;   //i should be a string 0 or 1, pitfall prevention
+                        if(l == bString.length - 1)
+                            curr.left.data = "c" + i;   //i should be a string 0 or 1, pitfall prevention
                     }
                     else if(curr.left.data != null)         //following a backtrack, if a child node exists on the left it should be internal. if not prefix free is violated
                         throw prefVio;
@@ -48,7 +49,6 @@ public class BinTree {
                 else      //if one of the characters in the string is not a 0 or 1 its invalid
                     throw binVio;
 
-                i++;
             }
         }
     }    

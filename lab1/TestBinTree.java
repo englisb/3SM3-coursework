@@ -3,6 +3,7 @@ package lab1;
 // Test.java
 import java.util.ArrayList;
 import java.util.Arrays;
+import lab1.BinTree;
 
 public class TestBinTree {
     public static void main(String[] args) {
