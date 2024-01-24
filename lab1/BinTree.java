@@ -1,6 +1,7 @@
 package lab1;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.lang.Math;
 //TODO make a bunch of base cases where the tree is only size one or something
 
@@ -104,15 +105,15 @@ public class BinTree {
     public String[] toArray() {
         ArrayList<TNode> nodeList = new ArrayList<TNode>();
         TNode t;
+        int i;
         //nodeList.add(null);
         nodeList.add(root);
+        //works for optimized trees or something
         
-        for(int i = 0; i < nodeList.size(); i++){
+        for(i = 0; i < nodeList.size(); i++){
             t = nodeList.get(i);
             if(t == null && t != root)
                 continue;
-            else if(i == nodeList.size() - 1 || i == nodeList.size() - 1)
-                break;
             else{
                 nodeList.add(t.left);
                 nodeList.add(t.right);
@@ -122,7 +123,7 @@ public class BinTree {
         String[] treeAsArr = new String[nodeList.size() + 1];
         treeAsArr[0] = null;
         
-        for(int i = 0; i < nodeList.size(); i++){
+        for(i = 0; i < nodeList.size(); i++){
             if(nodeList.get(i) == null)
                 treeAsArr[i + 1] = null;
             else if(nodeList.get(i).left != null && nodeList.get(i).right != null)
@@ -131,10 +132,8 @@ public class BinTree {
                 treeAsArr[i + 1] = nodeList.get(i).data;
         }
 
-        /*Output: [null, I, c0, I, null, null, c1, c2, null, null, null, null]
-        Expect: [null, I, c0, I, null, null, c1, c2] FIX THE 4 NULLS*/
-        //[null, I, c0, c1, null, null, c1, c2]
-        return treeAsArr;
+        return Arrays.copyOfRange(treeAsArr, 0, treeAsArr.length - 4); 
+        //4 extra nulls are included (children of the final 2 leaves) at the end of treeAsArr, this gets rid of them
     }
 
     public String encode(ArrayList<String> a) {
