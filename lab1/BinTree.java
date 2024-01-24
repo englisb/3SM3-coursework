@@ -1,6 +1,7 @@
 package lab1;
 
 import java.util.ArrayList;
+import java.lang.Math;
 
 public class BinTree {
     private TNode root;
@@ -135,14 +136,30 @@ public class BinTree {
         String encodeString = "";
 
         for (String ci : a) {
-            encodeString += (encodeRecur(ci, "", root)[1]);
+            encodeString += (encodeRecur());
         }
 
         return encodeString;
     }
 
-    private String[] encodeRecur(String c, String bString, TNode t) {
-        String[] foundCharAndBString = {"",""};
+    private String[] encodeRecur(String ci) {
+        String[] treeArr = toArray();
+        ArrayList<Character> treeTraversal = new ArrayList<Character>();
+
+        //loop through the array to find the ci, set the index it as currIndex
+
+        //while currIndex is not 1
+            //currIndex = floorDiv(i, 2)
+            //if currIndex % 2 == 0
+                //add left to the stack
+            //else
+                //add right to the stack
+        
+        while(!treeTraversal.isEmpty()){
+            stackList.get(stackList.size() - 1);
+        }    
+        
+        /* String[] foundCharAndBString = {"",""};
         
         if(bString != ""){
             foundCharAndBString[0] = c; //0 will be the character at the leaf, 1 will be the bitstring
@@ -170,7 +187,7 @@ public class BinTree {
             return foundCharAndBString;
         }
 
-        return foundCharAndBString;
+        return foundCharAndBString;*/
     }
     
     public ArrayList<String> decode(String s) throws IllegalArgumentException {
