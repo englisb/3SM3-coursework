@@ -111,8 +111,12 @@ public class BinTree {
             t = nodeList.get(i);
             if(t == null && t != root)
                 continue;
-            nodeList.add(t.left);
-            nodeList.add(t.right);
+            else if(i == nodeList.size() - 1 || i == nodeList.size() - 1)
+                break;
+            else{
+                nodeList.add(t.left);
+                nodeList.add(t.right);
+            }
         }
 
         String[] treeAsArr = new String[nodeList.size() + 1];
