@@ -2,6 +2,7 @@ package lab1;
 
 import java.util.ArrayList;
 import java.lang.Math;
+//TODO make a bunch of base cases where the tree is only size one or something
 
 public class BinTree {
     private TNode root;
@@ -136,35 +137,44 @@ public class BinTree {
         String encodeString = "";
 
         for (String ci : a) {
-            encodeString += (encodeRecur());
+            encodeString += (encodeAll(ci));
         }
 
         return encodeString;
     }
 
-    private String[] encodeRecur(String ci) {
-        String[] treeArr = toArray();
+    private String encodeAll(String ci) {
+        String treeArr[] = toArray(), bString = "";
         ArrayList<Character> treeTravStack = new ArrayList<Character>();
         char trav;
+        int currIndex;
 
-        //loop through the array to find the ci, set the index it as currIndex
+        for (currIndex = 0; currIndex < treeArr.length; currIndex++) {
+            if (treeArr[currIndex] == ci)
+                break;
+        }
 
-        //while currIndex is not 1
-            //currIndex = floorDiv(i, 2)
-            //if currIndex % 2 == 0
-                //add left to the stack
-            //else
-                //add right to the stack
-        
+        while(currIndex != 1){
+            currIndex = Math.floorDiv(currIndex, 2);
+            if(currIndex % 2 == 0)
+                treeTravStack.add('l');
+            else
+                treeTravStack.add('r');
+        }
+
         while(!treeTravStack.isEmpty()){
             trav = treeTravStack.get(treeTravStack.size() - 1);
             treeTravStack.remove(treeTravStack.size() - 1);
-            treeTravStack
-            if(trav == 'l')
+            treeTravStack.trimToSize();
 
+            if(trav == 'l')
+                bString += "0";
             else if(trav == 'r')
+                bString += "1";
         }    
         
+        return bString;
+
         /* String[] foundCharAndBString = {"",""};
         
         if(bString != ""){
