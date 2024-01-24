@@ -127,7 +127,7 @@ public class BinTree {
 
         /*Output: [null, I, c0, I, null, null, c1, c2, null, null, null, null]
         Expect: [null, I, c0, I, null, null, c1, c2] FIX THE 4 NULLS*/
-
+        //[null, I, c0, c1, null, null, c1, c2]
         return treeAsArr;
     }
 
@@ -142,9 +142,15 @@ public class BinTree {
     }
 
     private String[] encodeRecur(String c, String bString, TNode t) {
-        String[] foundCharAndBString = {"", ""}; //0 will be the character at the leaf, 1 will be the bitstring
+        String[] foundCharAndBString = {"",""};
+        
+        if(bString != ""){
+            foundCharAndBString[0] = c; //0 will be the character at the leaf, 1 will be the bitstring
+            foundCharAndBString[1] = bString;
+        }
+
         if(t == null)
-            return null;
+            return foundCharAndBString;
 
         foundCharAndBString = encodeRecur(c, bString + "0", t.left);
         
