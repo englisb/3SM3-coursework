@@ -144,7 +144,8 @@ public class BinTree {
 
     private String[] encodeRecur(String ci) {
         String[] treeArr = toArray();
-        ArrayList<Character> treeTraversal = new ArrayList<Character>();
+        ArrayList<Character> treeTravStack = new ArrayList<Character>();
+        char trav;
 
         //loop through the array to find the ci, set the index it as currIndex
 
@@ -155,8 +156,13 @@ public class BinTree {
             //else
                 //add right to the stack
         
-        while(!treeTraversal.isEmpty()){
-            stackList.get(stackList.size() - 1);
+        while(!treeTravStack.isEmpty()){
+            trav = treeTravStack.get(treeTravStack.size() - 1);
+            treeTravStack.remove(treeTravStack.size() - 1);
+            treeTravStack
+            if(trav == 'l')
+
+            else if(trav == 'r')
         }    
         
         /* String[] foundCharAndBString = {"",""};
