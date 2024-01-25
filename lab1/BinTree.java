@@ -1,7 +1,6 @@
 package lab1;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.lang.Math;
 //TODO make a bunch of base cases where the tree is only size one or something
 
@@ -119,7 +118,7 @@ public class BinTree {
             }
         }
 
-        String[] treeAsArr = new String[nodeList.size() + 1];
+        String[] treeAsArr = new String[nodeList.size() + 1], result = new String[treeAsArr.length - 4];
         treeAsArr[0] = null;
         
         for(i = 0; i < nodeList.size(); i++){
@@ -131,8 +130,10 @@ public class BinTree {
                 treeAsArr[i + 1] = nodeList.get(i).data;
         }
 
-        return Arrays.copyOfRange(treeAsArr, 0, treeAsArr.length - 4); 
+        System.arraycopy(treeAsArr, 0, result, 0, treeAsArr.length - 4);    
         //4 extra nulls are included (children of the final 2 leaves) at the end of treeAsArr, this gets rid of them
+
+        return result;
     }
 
     public String encode(ArrayList<String> a) {
