@@ -181,7 +181,7 @@ public class BinTree {
     
     public ArrayList<String> decode(String s) throws IllegalArgumentException {
         ArrayList<String> strDecode = new ArrayList<String>();
-        String ci;
+        String nodeData;
         TNode curr = root;
         IllegalArgumentException ex = new IllegalArgumentException();
 
@@ -195,10 +195,13 @@ public class BinTree {
             else
                 curr = curr.right;
 
-            ci = decodeRecur(curr);
+            
+            nodeData = (curr == null ? null : (curr.data == null ? "I" : curr.data));
+            
+
             try {
-                if (ci.contains("c")) {
-                    strDecode.add(Character.toString(bit));
+                if (nodeData.contains("c")) {
+                    strDecode.add(nodeData);
                     curr = root;
                     continue;
                 }
@@ -213,32 +216,14 @@ public class BinTree {
         return strDecode;
     }
 
-    private String decodeRecur(TNode t) {
-        if(t == null)
-            return null;
-        return t.data;
-    }
-
     public String toString() {
-        String codewords = "";
-        toStringRecur(root, "", codewords);
+        ArrayList<String> codewords = getCodewords();
+        String codewordStr = "";
 
-        codewords += " ";
-        return codewords;        
-    }
-    
-    private String toStringRecur(TNode t, String word, String codewords){   //word is the string that contains the 0s and 1s of the path so far
-        if (t == null)
-            return codewords;
-        
-        codewords = toStringRecur(t.left, word + "0", codewords);
+        for (String s : codewords) {
+            codewordStr += s + " ";
+        }
 
-        //following a return due to a null node, check if at a leaf
-        if(t.left == null && t.right == null)
-            codewords += word;        //adds the correct word bc if you go into a node that doesnt exist, immediately return as have the word before 0 or 1 was added
-        
-        codewords = toStringRecur(t.right, word + '1', codewords);
-
-        return codewords;
+        return codewordStr;        
     }
 }
