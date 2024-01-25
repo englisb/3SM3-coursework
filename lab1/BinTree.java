@@ -108,7 +108,6 @@ public class BinTree {
         int i;
         //nodeList.add(null);
         nodeList.add(root);
-        //works for optimized trees or something
         
         for(i = 0; i < nodeList.size(); i++){
             t = nodeList.get(i);
@@ -148,27 +147,28 @@ public class BinTree {
 
     private String encodeAll(String ci) {
         String treeArr[] = toArray(), bString = "";
-        ArrayList<Character> treeTravStack = new ArrayList<Character>();
-        char trav;
+        ArrayList<Character> treeTravStack = new ArrayList<Character>();    //holds the stack of the left/right traversals to reach the ci node
+        char trav; //used to track a single traversal
         int currIndex;
 
         for (currIndex = 0; currIndex < treeArr.length; currIndex++) {
-            if (treeArr[currIndex] == ci)
+            if (ci.equals(treeArr[currIndex]))      //== doesnt work because of java referencing
                 break;
         }
 
-        while(currIndex != 1){
-            currIndex = Math.floorDiv(currIndex, 2);
+        while(currIndex != 1){              //root is at index 1
             if(currIndex % 2 == 0)
-                treeTravStack.add('l');
+                treeTravStack.add('l');     //left child of a node is 2i - always even
             else
-                treeTravStack.add('r');
+                treeTravStack.add('r');     //right child is 2i + 1 - always odd
+
+            currIndex = Math.floorDiv(currIndex, 2);
         }
 
         while(!treeTravStack.isEmpty()){
             trav = treeTravStack.get(treeTravStack.size() - 1);
             treeTravStack.remove(treeTravStack.size() - 1);
-            treeTravStack.trimToSize();
+            treeTravStack.trimToSize();     //resizes the stack
 
             if(trav == 'l')
                 bString += "0";
@@ -177,36 +177,6 @@ public class BinTree {
         }    
         
         return bString;
-
-        /* String[] foundCharAndBString = {"",""};
-        
-        if(bString != ""){
-            foundCharAndBString[0] = c; //0 will be the character at the leaf, 1 will be the bitstring
-            foundCharAndBString[1] = bString;
-        }
-
-        if(t == null)
-            return foundCharAndBString;
-
-        foundCharAndBString = encodeRecur(c, bString + "0", t.left);
-        
-        if(t.data == c || foundCharAndBString[0] == c){
-            foundCharAndBString[0] = c;
-            if(bString.length() > foundCharAndBString[1].length())      //if the bString in this recursive call is larger than the bString returned we use that one
-                foundCharAndBString[1] = bString;
-            return foundCharAndBString;
-        }
-        
-        foundCharAndBString = encodeRecur(c, bString + "1", t.right);
-        
-        if(t.data == c || foundCharAndBString[0] == c){
-            foundCharAndBString[0] = c;
-            if(bString.length() > foundCharAndBString[1].length())
-                foundCharAndBString[1] = bString;
-            return foundCharAndBString;
-        }
-
-        return foundCharAndBString;*/
     }
     
     public ArrayList<String> decode(String s) throws IllegalArgumentException {
