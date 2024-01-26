@@ -19,7 +19,7 @@ public class BinTree {
         root = new TNode(null, null, null);
         
         TNode curr;
-        IllegalArgumentException prefVio = new IllegalArgumentException("Prefix condition violated!"), binVio = new IllegalArgumentException("Invalid argument!");
+        IllegalArgumentException prefVio = new IllegalArgumentException("Prefix condition violated!Not a prefix-free."), binVio = new IllegalArgumentException("Invalid argument!");
         char[] bString;
         int c;          
         for (int i = 0; i < a.length; i++) {        //i is the index of the bitstring we are checking
@@ -75,7 +75,16 @@ public class BinTree {
     }
 
     public void optimize() {
-        // your optimize method code here
+        ArrayList<String> cWords = getCodewords();
+
+        if (cWords.size() == 1) {       //single existing leaf edge case
+            root = new TNode(cWords.get(0), null, null);
+        }
+
+        if (cWords.size() == 2) {       //two existing nodes edgecase
+            new TNode(null, new TNode(cWords.get(0), null, null), new TNode(cWords.get(1), null, null));
+        }
+
     }
     
     public ArrayList<String> getCodewords(){
@@ -130,7 +139,13 @@ public class BinTree {
                 treeAsArr[i + 1] = nodeList.get(i).data;
         }
 
-        System.arraycopy(treeAsArr, 0, result, 0, treeAsArr.length - 4);    
+        i = treeAsArr.length - 1;
+
+        while(treeAsArr[i] == null)
+            i--;
+        
+
+        System.arraycopy(treeAsArr, 0, result, 0, i + 1);    
         //4 extra nulls are included (children of the final 2 leaves) at the end of treeAsArr, this gets rid of them
 
         return result;
