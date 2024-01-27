@@ -157,6 +157,39 @@ public class TestBinTree {
 		
 		
 		System.out.println("\n-----------------------------Testing Done!-------------------------------------");
+
+
+		String[] code7 = {"00", "10", "1100", "1101", "1111"};
+String[] code8 = {"0000", "0001", "01", "1"};
+String[] code9 = {"10", "11"};
+String[] code10 = {"000", "1111100", "1111101", "111111"};
+
+BinTree test7 = new BinTree(code7);
+BinTree test8 = new BinTree(code8);
+BinTree test9 = new BinTree(code9);
+BinTree test10 = new BinTree(code10);
+
+test7.printTree(); // expected output: c0 I I c1 I c2 I c3 I I c4
+System.out.print("\n");
+test8.printTree(); // expected output: c0 I c1 I I c2 I c3
+System.out.print("\n");
+test9.printTree(); // expected output: I c0 I c1
+System.out.print("\n");
+test10.printTree(); // expected output: c0 I I I I I I I c1 I c2 I c3
+
+test7.optimize();
+test8.optimize();
+test9.optimize();
+test10.optimize();
+
+System.out.print("\n");
+test7.printTree(); // expected output: c0 I c2 I c3 I c4 I c5
+System.out.print("\n");
+test8.printTree(); // expected output: c0 I c1 I c2 I c3
+System.out.print("\n");
+test9.printTree(); // expected output: c0 I c1
+System.out.print("\n");
+test10.printTree(); // expected output: c0 I c1 I c2 I c3
     
     }
 }

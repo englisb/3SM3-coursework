@@ -8,10 +8,6 @@ public class BinTree {
     private TNode root;
 
     public BinTree(String[] a) throws IllegalArgumentException {
-        //Each String in the array a is a binary sequence (contains only 0’s and 1’s) representing a codeword. The codeword stored in a[i] corresponds to the alphabet symbol ci
-        //first check if the array is valid
-        //can be brute forced by going through the array which is O(n^2)
-        //can be done by sorting which is O(L*nlog(n)) where L is the length of the longest bitstring
         //best solution is doing it while building the tree O(L*n)
         //[0,00] for 00 you encounter a leaf
         //[00,0] for 0 you encounter an internal node
@@ -33,7 +29,7 @@ public class BinTree {
                     if (curr.left == null) {
                         curr.left = new TNode(null, null, null);
                         if(l == bString.length - 1)
-                            curr.left.data = "c" + i;   //i should be a string 0 or 1, pitfall prevention
+                            curr.left.data = "c" + i;
                     }
                     else if(curr.left.data != null)         //following a backtrack, if a child node exists on the left it should be internal. if not prefix free is violated
                         throw prefVio;
@@ -77,14 +73,28 @@ public class BinTree {
     public void optimize() {
         ArrayList<String> cWords = getCodewords();
 
-        if (cWords.size() == 1) {       //single existing leaf edge case
-            root = new TNode(cWords.get(0), null, null);
-        }
-
         if (cWords.size() == 2) {       //two existing nodes edgecase
-            new TNode(null, new TNode(cWords.get(0), null, null), new TNode(cWords.get(1), null, null));
+            root = new TNode(null, new TNode("c0", null, null), new TNode("c1", null, null));
+            return;
         }
 
+        optimizeRecur(root);
+    }
+
+    private TNode optimizeRecur(TNode t) {
+        if (t == null)
+            return null;
+        
+        t.left = optimizeRecur(t.left);
+        t.right = optimizeRecur(t.right);
+        
+        if (t.left == null && t.right != null)
+            return t.right;
+        
+        if (t.right == null && t.left != null)
+            return t.left;
+        
+        return t;
     }
     
     public ArrayList<String> getCodewords(){
