@@ -10,6 +10,7 @@ public class MinBinHeap {
     }//end constructor
     //NOTE: When creating the min-heap in the method minSTPrim, you need to pass
     //a reference to this Graph object; use: new MinBinHeap(this, r);
+    
     //extractMin: returns the vertex with the smallest key and removes it from
     //the heap; note that every time a change is made in the heap,
     //the heapIndex of any vertex involved in the change has to be updated
