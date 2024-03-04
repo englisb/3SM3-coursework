@@ -8,7 +8,17 @@ public class MinBinHeap {
     //to logical infinity and copies them in the heap;
     //initializes heapIndex for each vertex appropriately
     public MinBinHeap(Graph g, int r) {
-    
+        size = g.v.length;
+        heap = new Vertex[size];
+        g.v[r].key = 0;
+        heap[1] = g.v[r];
+
+        for (Vertex vertex : g.v) {
+            vertex.prev = null;
+            //something to do with the count
+        }
+
+        
     }//end constructor
     //NOTE: When creating the min-heap in the method minSTPrim, you need to pass
     //a reference to this Graph object; use: new MinBinHeap(this, r);
@@ -17,7 +27,7 @@ public class MinBinHeap {
     //the heap; note that every time a change is made in the heap,
     //the heapIndex of any vertex involved in the change has to be updated
     Vertex extractMin() {
-    
+        return new Vertex(1);
     }//end method
 
     //decreaseKey(int i, int newKey): decreases the key of the vertex stored

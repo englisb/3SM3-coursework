@@ -29,27 +29,30 @@ public class Graph {
         int end1;
         int end2; 
         int w;
-        Edge adjEdge, tempNextEdge;
-        Vertex end2Vertex;
+        Edge edge1, edge2, tempNextEdge;
+        Vertex vrtx;
         while(input.hasNext()){
             //read next edge
             end1 = input.nextInt();
             end2 = input.nextInt();
             w = input.nextInt();
-            //create an edge with endPoint=end2 and
-            end2Vertex = new Vertex(end2);
-            tempNextEdge = adj[i].endPoint.;
-            while (adj[i].endPoint != null) {
-                
-            }
-            adjEdge = new Edge(tempNextEdge, end2Vertex, w);
 
-            tempNextEdge = adjEdge.next;
-
-            adj[i] = adjEdge;
+            //create an edge with endPoint=end2
+            vrtx = new Vertex(end2);
+            edge1 = new Edge(adj[end1], vrtx, w);
+            
             //insert it in the adjacency list of end1
+            adj[end1] = edge1;
+            v[end2] = vrtx;
+
             //create an edge with endPoint=end1 and
+            vrtx = new Vertex(end1);
+            edge2 = new Edge(adj[end2], vrtx, w);
+            
             //insert it in the adjacency list of end2
+            adj[end2] = edge2;
+            v[end1] = vrtx;
+
             //each insertion is made at the beginning of the list
         }//end while
     }//end constructor
@@ -77,12 +80,36 @@ public class Graph {
     //you may assume that r is a valid index in the vertex array
     //and that the graph is connected
     public String minSTPrim (int r) {
+        MinBinHeap MST = new MinBinHeap(this, r);
 
+        //original stuff from heap class prior to my understanding starts here
+        Vertex u = v[r], vert, shrtstPthAdjVrtx;         //u is the vertex currently being inspected, v will be the adjacent vertices
+        u.key = 0;                                      //to u that will be examined
+        int minAdjPthWght = -1;
+
+        int count = 0;                                  //count of nodes added to MST
+        Edge uAdjacentEdge;                             //same as 'v'
+        while (count != size) {                         //looping through all vertices to make the MST
+            uAdjacentEdge = adj[u.index];                 //store the first edge of u for inspection
+            while (uAdjacentEdge != null) {             //if the edge is null, no more vertices left in u's adjacency list
+                vert = uAdjacentEdge.endPoint;
+                if (uAdjacentEdge.weight < uAdjacentEdge.endPoint.key) {
+                    vert.key = uAdjacentEdge.weight;
+                }
+                if (uAdjacentEdge.weight < minAdjPthWght) {
+                    minAdjPthWght = uAdjacentEdge.weight;
+                    shrtstPthAdjVrtx = vert;
+                }
+                uAdjacentEdge = uAdjacentEdge.next;
+            }
+
+        }
+        return "";
     }//end method
 
     //adjMatrix(): returns a two-dimensional array that represents
     //the adjacency matrix of the graph
     public int[][] adjMatrix(){
-    
+        return new int[1][1];
     }//end method
 }//end class
