@@ -1,3 +1,4 @@
+package minSpanningTree;
 public class Edge {
     int weight;
     Edge next; //reference (or pointer) to the next edge in the adjacency list

@@ -1,3 +1,5 @@
+package minSpanningTree;
+
 import java.util.Scanner;
 public class Graph {
     public static final int infinity = 10000; //logical infinity
@@ -27,12 +29,24 @@ public class Graph {
         int end1;
         int end2; 
         int w;
+        Edge adjEdge, tempNextEdge;
+        Vertex end2Vertex;
         while(input.hasNext()){
             //read next edge
             end1 = input.nextInt();
             end2 = input.nextInt();
             w = input.nextInt();
             //create an edge with endPoint=end2 and
+            end2Vertex = new Vertex(end2);
+            tempNextEdge = adj[i].endPoint.;
+            while (adj[i].endPoint != null) {
+                
+            }
+            adjEdge = new Edge(tempNextEdge, end2Vertex, w);
+
+            tempNextEdge = adjEdge.next;
+
+            adj[i] = adjEdge;
             //insert it in the adjacency list of end1
             //create an edge with endPoint=end1 and
             //insert it in the adjacency list of end2

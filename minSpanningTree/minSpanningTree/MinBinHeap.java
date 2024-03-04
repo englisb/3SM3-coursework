@@ -1,3 +1,5 @@
+package minSpanningTree;
+
 public class MinBinHeap {
     Vertex[] heap;
     int size = 0;

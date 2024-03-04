@@ -1,3 +1,5 @@
+package minSpanningTree;
+
 public class Vertex{
     Vertex prev; //previous vertex in MST (variable v.p from lecture notes)
     int index; //the index in the array of vertices
