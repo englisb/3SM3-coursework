@@ -80,31 +80,31 @@ public class Graph {
     //you may assume that r is a valid index in the vertex array
     //and that the graph is connected
     public String minSTPrim (int r) {
-        MinBinHeap MST = new MinBinHeap(this, r);
-
-        //original stuff from heap class prior to my understanding starts here
-        Vertex u = v[r], vert, shrtstPthAdjVrtx;         //u is the vertex currently being inspected, v will be the adjacent vertices
-        u.key = 0;                                      //to u that will be examined
-        int minAdjPthWght = -1;
-
-        int count = 0;                                  //count of nodes added to MST
-        Edge uAdjacentEdge;                             //same as 'v'
-        while (count != size) {                         //looping through all vertices to make the MST
-            uAdjacentEdge = adj[u.index];                 //store the first edge of u for inspection
-            while (uAdjacentEdge != null) {             //if the edge is null, no more vertices left in u's adjacency list
-                vert = uAdjacentEdge.endPoint;
-                if (uAdjacentEdge.weight < uAdjacentEdge.endPoint.key) {
-                    vert.key = uAdjacentEdge.weight;
-                }
-                if (uAdjacentEdge.weight < minAdjPthWght) {
-                    minAdjPthWght = uAdjacentEdge.weight;
-                    shrtstPthAdjVrtx = vert;
-                }
-                uAdjacentEdge = uAdjacentEdge.next;
-            }
-
+        MinBinHeap heap = new MinBinHeap(this, r);
+        Vertex[] MST = new Vertex[v.length];
+        for (int i = 0; i < MST.length; i++) {
+            MST[i] = null;
         }
-        return "";
+        Edge e;
+        //original stuff from heap class prior to my understanding starts here
+
+        Vertex u = v[r];         //u is the vertex currently being inspected, v will be the adjacent vertices
+        u.key = 0;                                      //to u that will be examined
+
+        int i = 0;                                                  //vertex counter
+        while (MST[v.length] == null) {                             //looping through all vertices to make the MST
+            e = adj[u.index];                 //store the first edge of u for inspection
+            while (e != null) {             //if the edge is null, no more vertices left in u's adjacency list
+                heap.decreaseKey(e.endPoint.heapIndex, e.weight);
+                e = e.next;
+            }
+            u = heap.extractMin();
+            MST[i] = u;
+            i++;
+        }
+
+
+        return ""; //TODO toString for MST
     }//end method
 
     //adjMatrix(): returns a two-dimensional array that represents
@@ -112,4 +112,5 @@ public class Graph {
     public int[][] adjMatrix(){
         return new int[1][1];
     }//end method
+
 }//end class

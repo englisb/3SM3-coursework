@@ -9,13 +9,13 @@ public class MinBinHeap {
     //initializes heapIndex for each vertex appropriately
     public MinBinHeap(Graph g, int r) {
         size = g.v.length;
-        heap = new Vertex[size];
+        heap = new Vertex[size + 1];
         g.v[r].key = 0;
         heap[1] = g.v[r];
 
-        for (Vertex vertex : g.v) {
-            vertex.prev = null;
-            //something to do with the count
+        for (int i = 0; i < g.v.length; i++) {
+            heap[i + 1] = g.v[i];
+            heap[i + 1].heapIndex = i;
         }
 
         
@@ -27,15 +27,60 @@ public class MinBinHeap {
     //the heap; note that every time a change is made in the heap,
     //the heapIndex of any vertex involved in the change has to be updated
     Vertex extractMin() {
-        return new Vertex(1);
-    }//end method
+        Vertex minVertex = heap[1]; // Store the minimum vertex
+        heap[1] = heap[size]; // Replace the root with the last element in the heap.
+        size--; // Decrease the size of the heap.
+        
+        //begin percolate down
+        //TODO make sure heapIndex updates correctly for all vertices        
+        int index = 1, smallerChildIndex;
+        Vertex tempVrtx;
+        
+        // Continuously compare the element with its children and swap if necessary.
+        while (index * 2 <= size) {
+            smallerChildIndex = index * 2; // Assume the left child is the smaller.
+            
+            // If the right child exists and is smaller, update the index of the smaller child.
+            if (index * 2 + 1 <= size && heap[index * 2 + 1].key < heap[index * 2].key) {
+                smallerChildIndex = index * 2 + 1;
+            }
+            
+            // If the element is smaller than both children, the heap is correctly ordered.
+            if (minVertex.key <= heap[smallerChildIndex].key) {
+                break;
+            }
+            
+            // Swap the vertex with the smaller child.
+            tempVrtx = heap[smallerChildIndex];
+            heap[smallerChildIndex] = minVertex;
+            minVertex.heapIndex = smallerChildIndex;
+            heap[index] = tempVrtx;
+            tempVrtx.heapIndex = index;
+            index = smallerChildIndex; // Move down the heap.
+        }
+        //percolate down end
 
+        // Reset empty positions to null for clarity.
+        for (int i = size + 1; i < heap.length; i++)
+            heap[i] = null;
+    
+        minVertex.isInQ = false;
+        
+        return minVertex; // Return the min vertex.
+    }//end method
+    
     //decreaseKey(int i, int newKey): decreases the key of the vertex stored
     //at index i in the heap; newKey is the new value of the key and it is
     //smaller than the old key; NOTE: after the change, the heap ordering property
     //has to be restored - use percolate up
     void decreaseKey(int i, int newKey) {
-    
+        if (uAdjacentEdge.weight < uAdjacentEdge.endPoint.key) {
+            vert.key = uAdjacentEdge.weight;
+        }
+        if (uAdjacentEdge.weight < minAdjPthWght) {
+            minAdjPthWght = uAdjacentEdge.weight;
+            shrtstPthAdjVrtx = vert;
+        }
     }//end method
 
     public String toString(){
