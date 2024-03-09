@@ -29,7 +29,7 @@ public class Graph {
         int end1;
         int end2; 
         int w;
-        Edge edge1, edge2, tempNextEdge;
+        Edge edge1, edge2;
         Vertex vrtx;
         while(input.hasNext()){
             //read next edge
@@ -81,10 +81,7 @@ public class Graph {
     //and that the graph is connected
     public String minSTPrim (int r) {
         MinBinHeap heap = new MinBinHeap(this, r);
-        Vertex[] MST = new Vertex[v.length];
-        for (int i = 0; i < MST.length; i++) {
-            MST[i] = null;
-        }
+        String MST = "";
         Edge e;
         //original stuff from heap class prior to my understanding starts here
 
@@ -92,25 +89,45 @@ public class Graph {
         u.key = 0;                                      //to u that will be examined
 
         int i = 0;                                                  //vertex counter
-        while (MST[v.length] == null) {                             //looping through all vertices to make the MST
+        while (heap.size != 0) {                         //looping through all vertices to make the MST
             e = adj[u.index];                 //store the first edge of u for inspection
             while (e != null) {             //if the edge is null, no more vertices left in u's adjacency list
-                heap.decreaseKey(e.endPoint.heapIndex, e.weight);
-                e = e.next;
+                if(e.endPoint.isInQ == true && e.endPoint.key < e.weight)
+                    heap.decreaseKey(e.endPoint.heapIndex, e.weight);
+                e = e.next;                         //store the next edge in u's adjacency list for inspection
             }
             u = heap.extractMin();
-            MST[i] = u;
+            MST += String.valueOf(u.prev.index) + "-->" + String.valueOf(u.index);
             i++;
         }
 
 
-        return ""; //TODO toString for MST
+        return MST;
     }//end method
 
     //adjMatrix(): returns a two-dimensional array that represents
     //the adjacency matrix of the graph
     public int[][] adjMatrix(){
-        return new int[1][1];
+        int[][] matr = new int[adj.length][];
+        Edge adjList, adjEdge;
+        int j;
+
+        for (int i = 0; i < matr.length; i++) {
+            adjList = adj[i];
+            adjEdge = adjList;
+            for(j = 0; adjEdge != null; j++, adjEdge = adjEdge.next) ;
+
+            matr[i] = new int[j];
+            adjEdge = adjList;
+
+            for(j = 0; adjEdge != null; j++, adjEdge = adjEdge.next)
+                matr[i][j] = adjEdge.endPoint.index;
+
+            adjList = adjList.next;
+        }
+                    //e1-->e2-->e3-->e4-->e5-->e6        
+
+        return matr;
     }//end method
 
 }//end class
