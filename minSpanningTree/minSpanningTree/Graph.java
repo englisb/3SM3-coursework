@@ -57,6 +57,8 @@ public class Graph {
 
             //each insertion is made at the beginning of the list
         }//end while
+
+        input.close();
     }//end constructor
 
     public String adjListString() {
@@ -83,7 +85,7 @@ public class Graph {
     //and that the graph is connected
     public String minSTPrim (int r) {
         MinBinHeap heap = new MinBinHeap(this, r);
-        String MST = "";
+        String MST = "MST: ";
         Edge e;
         Vertex u;
 
