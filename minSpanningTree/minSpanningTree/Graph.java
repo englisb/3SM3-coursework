@@ -1,7 +1,8 @@
+//Brandon English
+//400395427
+
 package minSpanningTree;
 
-import java.sql.Array;
-import java.util.Arrays;
 import java.util.Scanner;
 public class Graph {
     public static final int infinity = 10000; //logical infinity
@@ -23,58 +24,54 @@ public class Graph {
     //and that the input represents a connected graph
     public Graph(String inputString) {
         Scanner input = new Scanner(inputString);
-        size = input.nextInt();
-        v = new Vertex[size]; //alllocate the array of vertices
-        //create the Vertex objects and place them in the array
-        adj = new Edge[size]; //alllocate the array of headers to adjacency lists
-        //read the info from the string
-        int end1;
-        int end2; 
-        int w;
+        size = input.nextInt(); // Read the size of the graph (number of vertices)
+        v = new Vertex[size]; // Allocate the array of vertices
+        // Initialize vertices and place them in the array
+        adj = new Edge[size]; // Allocate the array of headers for adjacency lists
+        
+        // Variables to store edge information
+        int end1, end2, w;
         Edge edge1, edge2;
         Vertex vrtx;
-        while(input.hasNext()){
-            //read next edge
-            end1 = input.nextInt();
-            end2 = input.nextInt();
-            w = input.nextInt();
-
-            //create an edge with endPoint=end2
-            vrtx = v[end2] == null? vrtx = new Vertex(end2) : v[end2];
+    
+        while(input.hasNext()) {
+            // Read next edge's information
+            end1 = input.nextInt(); // First vertex of the edge
+            end2 = input.nextInt(); // Second vertex of the edge
+            w = input.nextInt(); // Weight of the edge
+    
+            // Create or retrieve the second vertex of the edge
+            vrtx = v[end2] == null ? new Vertex(end2) : v[end2];
+            // Create an edge and insert it at the beginning of end1's adjacency list
             edge1 = new Edge(adj[end1], vrtx, w);
-            
-            //insert it in the adjacency list of end1
             adj[end1] = edge1;
-            v[end2] = vrtx;
-
-            //create an edge with endPoint=end1 and
-            vrtx = v[end1] == null? vrtx = new Vertex(end1) : v[end1];
+            v[end2] = vrtx; // Update the vertex array
+    
+            // Repeat the process for the opposite direction to maintain the undirected nature
+            vrtx = v[end1] == null ? new Vertex(end1) : v[end1];
             edge2 = new Edge(adj[end2], vrtx, w);
-            
-            //insert it in the adjacency list of end2
             adj[end2] = edge2;
-            v[end1] = vrtx;
-
-            //each insertion is made at the beginning of the list
-        }//end while
-
-        input.close();
-    }//end constructor
+            v[end1] = vrtx; // Update the vertex array
+        } // Loop ends when there are no more edges to read
+    
+        input.close(); // Close the scanner
+    } // End of constructor
+    
 
     public String adjListString() {
-        Edge p; //edge pointer
-        String s = " ";
-        for(int i=0; i<size; i++) {
-            p = adj[i]; //p points to first edge in the adjacency list of v[i]
-            //scan adjacency list of v[i]
-            while(p != null) {
-                s += " \n edge: (v" + i +", v" + p.endPoint.index + "), weight: "
-                + p.weight;
-                p = p.next; //move to next edge in the current list
-            }//end while
-        }// end for
-        return s;
-    } // end method
+        Edge p; // Initialize an edge pointer to navigate through adjacency lists
+        String s = " "; // Start with a space for formatting
+        for(int i=0; i<size; i++) { // Iterate through each vertex in the graph
+            p = adj[i]; // Set p to point to the first edge in the adjacency list for vertex i
+            while(p != null) { // Traverse the entire adjacency list for vertex i
+                // Append edge details to string s, including vertex indices and edge weight
+                s += " \n edge: (v" + i +", v" + p.endPoint.index + "), weight: " + p.weight;
+                p = p.next; // Move to the next edge in the list
+            } // End of adjacency list traversal for vertex i
+        } // End of loop through all vertices
+        return s; // Return the string representation of all adjacency lists
+    } // End of method
+    
 
     //minSTPrim(int r): finds a minimum spanning tree using Prim’s algorithm
     //implemented with a min-heap, starting at vertex v[r];
@@ -84,55 +81,59 @@ public class Graph {
     //you may assume that r is a valid index in the vertex array
     //and that the graph is connected
     public String minSTPrim (int r) {
-        MinBinHeap heap = new MinBinHeap(this, r);
-        String MST = "MST: ";
+        MinBinHeap heap = new MinBinHeap(this, r); // Initialize the heap with the graph and root vertex r
+        String MST = "MST: "; // Start building the MST string representation
         Edge e;
         Vertex u;
-
-        v[r].key = 0;
-  
-        while (heap.size != 0) {                         //looping through all vertices to make the MST
-            u = heap.extractMin();
-            u.isInQ = false;
-            e = adj[u.index];                 //store the first edge of u for inspection
-            while (e != null) {             //if the edge is null, no more vertices left in u's adjacency list
-                if(e.endPoint.isInQ == true && e.weight < e.endPoint.key){
-                    e.endPoint.prev = u;
-                    heap.decreaseKey(e.endPoint.heapIndex, e.weight);
+    
+        v[r].key = 0; // Set the key of the starting vertex to 0
+      
+        while (heap.size != 0) { // Loop until all vertices are included in the MST
+            u = heap.extractMin(); // Extract the vertex with the minimum key
+            u.isInQ = false; // Mark the vertex as not in the queue (included in MST)
+            e = adj[u.index]; // Start with the first edge in u's adjacency list
+    
+            while (e != null) { // Loop through all edges in u's adjacency list
+                if(e.endPoint.isInQ && e.weight < e.endPoint.key){
+                    e.endPoint.prev = u; // Update the predecessor of the adjacent vertex
+                    heap.decreaseKey(e.endPoint.heapIndex, e.weight); // Decrease the key to the edge weight
                 }
-                e = e.next;                         //store the next edge in u's adjacency list for inspection
+                e = e.next; // Move to the next edge in the list
             }
-
-            if (u.prev != null)
-                MST += "(v" + String.valueOf(u.index) + " , v" + String.valueOf(u.prev.index) + "), ";
-
+    
+            if (u.prev != null) // If u is not the starting vertex, add it to the MST string
+                MST += "(v" + u.index + " , v" + u.prev.index + "), ";
         }
-
-
-        return MST;
+    
+        return MST; // Return the MST string representation
     }//end method
+    
 
     //adjMatrix(): returns a two-dimensional array that represents
     //the adjacency matrix of the graph
-    //TODO this is done completely wrong
     public int[][] adjMatrix(){
-        int[][] matr = new int[adj.length][adj.length];
-        Edge adjList, adjEdge;
-
+        // Initialize the adjacency matrix with dimensions based on the adjacency list length
+        int[][] matr = new int[adj.length][adj.length]; 
+        Edge adjList, adjEdge; // Declare variables to hold the adjacency list and edges
+    
+        // Fill the matrix with infinity values to indicate no direct connection
         for (int i = 0; i < matr.length; i++) {
             for (int j = 0; j < matr.length; j++) {
                 matr[i][j] = infinity;
             }
-        };
-
+        }
+    
+        // Construct the adjacency matrix by iterating over each vertex's adjacency list
         for (int i = 0; i < matr.length; i++) {
-            adjList = adj[i];
-
+            adjList = adj[i]; // Start with the first edge in vertex i's adjacency list
+    
+            // Update the matrix with the weight of each edge in the adjacency list
             for(adjEdge = adjList; adjEdge != null; adjEdge = adjEdge.next)
-                matr[i][adjEdge.endPoint.index] = adjEdge.weight;
+                matr[i][adjEdge.endPoint.index] = adjEdge.weight; // Set the connection weight
         }     
-
-        return matr;
+    
+        return matr; // Return the fully constructed adjacency matrix
     }//end method
+    
 
 }//end class
