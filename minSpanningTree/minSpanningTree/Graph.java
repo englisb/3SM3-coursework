@@ -1,5 +1,7 @@
 package minSpanningTree;
 
+import java.sql.Array;
+import java.util.Arrays;
 import java.util.Scanner;
 public class Graph {
     public static final int infinity = 10000; //logical infinity
@@ -83,26 +85,25 @@ public class Graph {
         MinBinHeap heap = new MinBinHeap(this, r);
         String MST = "";
         Edge e;
+        Vertex u;
 
         v[r].key = 0;
-        Vertex u = heap.extractMin();         //u is the vertex currently being inspected
-        u.isInQ = false;
   
         while (heap.size != 0) {                         //looping through all vertices to make the MST
+            u = heap.extractMin();
+            u.isInQ = false;
             e = adj[u.index];                 //store the first edge of u for inspection
             while (e != null) {             //if the edge is null, no more vertices left in u's adjacency list
                 if(e.endPoint.isInQ == true && e.weight < e.endPoint.key){
-                    heap.decreaseKey(e.endPoint.heapIndex, e.weight);
                     e.endPoint.prev = u;
+                    heap.decreaseKey(e.endPoint.heapIndex, e.weight);
                 }
                 e = e.next;                         //store the next edge in u's adjacency list for inspection
             }
 
             if (u.prev != null)
-                MST += "(v" + String.valueOf(u.prev.index) + " , v" + String.valueOf(u.index) + "), ";
+                MST += "(v" + String.valueOf(u.index) + " , v" + String.valueOf(u.prev.index) + "), ";
 
-            u = heap.extractMin();
-            u.isInQ = false;
         }
 
 
@@ -113,22 +114,20 @@ public class Graph {
     //the adjacency matrix of the graph
     //TODO this is done completely wrong
     public int[][] adjMatrix(){
-        int[][] matr = new int[adj.length][];
+        int[][] matr = new int[adj.length][adj.length];
         Edge adjList, adjEdge;
-        int j;
+
+        for (int i = 0; i < matr.length; i++) {
+            for (int j = 0; j < matr.length; j++) {
+                matr[i][j] = infinity;
+            }
+        };
 
         for (int i = 0; i < matr.length; i++) {
             adjList = adj[i];
-            adjEdge = adjList;
-            for(j = 0; adjEdge != null; j++, adjEdge = adjEdge.next) ;
 
-            matr[i] = new int[j];
-            adjEdge = adjList;
-
-            for(j = 0; adjEdge != null; j++, adjEdge = adjEdge.next)
-                matr[i][j] = adjEdge.endPoint.index;
-
-            adjList = adjList.next;
+            for(adjEdge = adjList; adjEdge != null; adjEdge = adjEdge.next)
+                matr[i][adjEdge.endPoint.index] = adjEdge.weight;
         }     
 
         return matr;
