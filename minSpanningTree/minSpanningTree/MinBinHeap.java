@@ -15,7 +15,7 @@ public class MinBinHeap {
 
         for (int i = 0; i < g.v.length; i++) {
             heap[i + 1] = g.v[i];
-            heap[i + 1].heapIndex = i;
+            heap[i + 1].heapIndex = i + 1;
         }
 
         
@@ -29,6 +29,7 @@ public class MinBinHeap {
     Vertex extractMin() {
         Vertex minVertex = heap[1]; // Store the minimum vertex
         heap[1] = heap[size--]; // Replace the root with the last element in the heap and decrease the size of the heap.
+        heap[1].heapIndex = 1;
         
         //begin percolate down
         //TODO make sure heapIndex updates correctly for all vertices        
@@ -45,7 +46,7 @@ public class MinBinHeap {
             }
             
             // If the element is smaller than both children, the heap is correctly ordered.
-            if (minVertex.key <= heap[smallerChildIndex].key) {
+            if (heap[index].key <= heap[smallerChildIndex].key) {
                 break;
             }
             
@@ -62,8 +63,6 @@ public class MinBinHeap {
         // Reset empty positions to null for clarity.
         for (int i = size + 1; i < heap.length; i++)
             heap[i] = null;
-    
-        minVertex.isInQ = false;
         
         return minVertex; // Return the min vertex.
     }//end method
@@ -73,18 +72,16 @@ public class MinBinHeap {
     //smaller than the old key; NOTE: after the change, the heap ordering property
     //has to be restored - use percolate up
     void decreaseKey(int i, int newKey) {
-        Vertex u = heap[i], tempVert;
-        u.key = newKey;
+        Vertex tempVert;
+        heap[i].key = newKey;
 
-        i = u.heapIndex;
         // Adjusts the position of a newly inserted element upwards to maintain the min heap property.
         // Continuously swap the element with its parent if it's smaller than its parent.
-        //TODO have to update .prev here
         while(i / 2 >= 1 && heap[i].key < heap[i / 2].key){
             tempVert = heap[i / 2];
-            tempVert.heapIndex = i / 2;             //update heap index to its parent's
+            tempVert.heapIndex = i;             //update heap index to its parent's
             heap[i / 2] = heap[i];
-            heap[i / 2].heapIndex = i;              //update heap index to its child's
+            heap[i / 2].heapIndex = i / 2;              //update heap index to its child's
             heap[i] = tempVert;
             i /= 2;                              //move up the heap
         }

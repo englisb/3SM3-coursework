@@ -38,7 +38,7 @@ public class Graph {
             w = input.nextInt();
 
             //create an edge with endPoint=end2
-            vrtx = new Vertex(end2);
+            vrtx = v[end2] == null? vrtx = new Vertex(end2) : v[end2];
             edge1 = new Edge(adj[end1], vrtx, w);
             
             //insert it in the adjacency list of end1
@@ -46,7 +46,7 @@ public class Graph {
             v[end2] = vrtx;
 
             //create an edge with endPoint=end1 and
-            vrtx = new Vertex(end1);
+            vrtx = v[end1] == null? vrtx = new Vertex(end1) : v[end1];
             edge2 = new Edge(adj[end2], vrtx, w);
             
             //insert it in the adjacency list of end2
@@ -83,22 +83,26 @@ public class Graph {
         MinBinHeap heap = new MinBinHeap(this, r);
         String MST = "";
         Edge e;
-        //original stuff from heap class prior to my understanding starts here
 
-        Vertex u = v[r];         //u is the vertex currently being inspected, v will be the adjacent vertices
-        u.key = 0;                                      //to u that will be examined
-
-        int i = 0;                                                  //vertex counter
+        v[r].key = 0;
+        Vertex u = heap.extractMin();         //u is the vertex currently being inspected
+        u.isInQ = false;
+  
         while (heap.size != 0) {                         //looping through all vertices to make the MST
             e = adj[u.index];                 //store the first edge of u for inspection
             while (e != null) {             //if the edge is null, no more vertices left in u's adjacency list
-                if(e.endPoint.isInQ == true && e.endPoint.key < e.weight)
+                if(e.endPoint.isInQ == true && e.weight < e.endPoint.key){
                     heap.decreaseKey(e.endPoint.heapIndex, e.weight);
+                    e.endPoint.prev = u;
+                }
                 e = e.next;                         //store the next edge in u's adjacency list for inspection
             }
+
+            if (u.prev != null)
+                MST += "(v" + String.valueOf(u.prev.index) + " , v" + String.valueOf(u.index) + "), ";
+
             u = heap.extractMin();
-            MST += String.valueOf(u.prev.index) + "-->" + String.valueOf(u.index);
-            i++;
+            u.isInQ = false;
         }
 
 
@@ -107,6 +111,7 @@ public class Graph {
 
     //adjMatrix(): returns a two-dimensional array that represents
     //the adjacency matrix of the graph
+    //TODO this is done completely wrong
     public int[][] adjMatrix(){
         int[][] matr = new int[adj.length][];
         Edge adjList, adjEdge;
@@ -124,8 +129,7 @@ public class Graph {
                 matr[i][j] = adjEdge.endPoint.index;
 
             adjList = adjList.next;
-        }
-                    //e1-->e2-->e3-->e4-->e5-->e6        
+        }     
 
         return matr;
     }//end method
