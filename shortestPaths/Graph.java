@@ -32,7 +32,7 @@ public class Graph {
         
         // Variables to store edge information
         int end1, end2, w;
-        Edge edge1, edge2;
+        Edge edge1;
         Vertex vrtx;
     
         while(input.hasNext()) {
