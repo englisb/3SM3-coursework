@@ -75,6 +75,10 @@ public class Graph {
         Vertex u, topOfStack;
         int weight = 0;
 
+        //If the starting vertex has no edges
+		if (adj[v[i].index] == null)
+            return null;
+
         while (heap.size != 0) { // Loop until all vertices are in the cloud
             u = heap.extractMin(); // Extract the vertex with the minimum key
             u.isInQ = false; // Mark the vertex as not in the queue (included in MST)
@@ -90,7 +94,8 @@ public class Graph {
         ArrayList<Vertex> stack = new ArrayList<Vertex>();
         u = v[j];
 
-        while (u != null) {
+        //TODO for all the stack business need to check for when no path exists (u.prev == null)
+        while (u != v[i]) {
             stack.add(u);
             u = u.prev;
         }
@@ -108,15 +113,134 @@ public class Graph {
     }
     
     public String bellmanFordSP(int i, int j){
-        return "";
+        MinBinHeap heap = new MinBinHeap(this, i);
+        String sP = "";
+        Edge edge;
+        Vertex u, topOfStack;
+        int weight = 0;
+
+        for (int k = 0; k < adj.length; k++) {
+            edge = adj[k];
+            while (edge.next != null) {
+                relaxEdge(v[k], edge);
+            }
+        }
+
+        for (int k = 0; k < adj.length; k++) {
+            edge = adj[k];
+            while (edge.next != null) {
+                if (v[k].key + edge.weight < edge.endPoint.key)
+                    return "negative-weight cycle!";
+            }
+        }
+        
+        //Below built-in methods are purely for output
+        ArrayList<Vertex> stack = new ArrayList<Vertex>();
+        u = v[j];
+        
+        while (u != v[i]) {
+            stack.add(u);
+            u = u.prev;
+        }
+
+        stack.add(u);
+        
+        while (!stack.isEmpty()) {
+            topOfStack = stack.get(stack.size() - 1);
+            sP += topOfStack + ", ";
+            stack.remove(stack.size() - 1);
+            weight += topOfStack.key;
+        }
+        
+        sP += "weight: " + String.valueOf(weight);
+
+        return sP;
     }
 
     public String dagSP(int i, int j){
-        return "";
+        String sP = "";
+        Edge edge;
+        Vertex u, topOfStack;
+        int weight = 0;
+
+        //If the starting vertex has no edges
+		if (adj[v[i].index] == null)
+            return null;
+
+        v[i].key = 0;
+
+        for (int k = i; k < adj.length - 2; k++) {
+            edge = adj[k];
+            while (edge.next != null) {
+                relaxEdge(v[k], edge);
+            }
+        }
+
+        //Below built-in methods are purely for output
+        ArrayList<Vertex> stack = new ArrayList<Vertex>();
+        u = v[j];
+
+        while (u != v[i]) {
+            stack.add(u);
+            u = u.prev;
+        }
+
+        stack.add(u);
+
+        while (!stack.isEmpty()) {
+            topOfStack = stack.get(stack.size() - 1);
+            sP += topOfStack + ", ";
+            stack.remove(stack.size() - 1);
+            weight += topOfStack.key;
+        }
+
+        sP += "weight: " + String.valueOf(weight);
+
+        return sP;
     }
 
     Vertex[] topologicalSort(){
-        return null;
+        Vertex []sortedVertices = new Vertex[v.length];
+        int[] indegreeCount = new int[v.length];
+        int in, nextIndexInSort = 0, i, adjVertexIndex;
+        Edge e;
+        Queue q = new Queue(this);
+
+        for (i = 0; i < adj.length; i++) {
+            e = adj[i];
+            while (e != null) {
+                indegreeCount[e.endPoint.index]++;
+                e = e.next;
+            }
+        }
+
+        for (i = 0; i < indegreeCount.length; i++) {
+            in = indegreeCount[i]; 
+            if (in == 0) {
+                q.enqueue(i);
+                v[i].isInQ = true;
+            }
+            else if(i == indegreeCount.length)
+                return null;
+        }
+        
+
+        while (!q.isEmpty()) {
+            i = 0;
+            nextIndexInSort = q.dequeue();
+            e = adj[nextIndexInSort];
+
+            while(e != null){
+                adjVertexIndex = e.endPoint.index;
+                indegreeCount[adjVertexIndex]--;
+                if (!v[adjVertexIndex].isInQ && indegreeCount[adjVertexIndex] == 0) {
+                    q.enqueue(adjVertexIndex);
+                }
+            }
+
+            sortedVertices[i] = v[nextIndexInSort];
+        }
+        
     }
 
     public String shortestPath(int i, int j){
