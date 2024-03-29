@@ -1,7 +1,7 @@
 //Brandon English
 //400395427
 
-package minSpanningTree;
+package shortestPaths;
 
 public class MinBinHeap {
     // Initialize the heap array and size

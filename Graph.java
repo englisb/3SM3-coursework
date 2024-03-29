@@ -1,8 +1,9 @@
 //Brandon English
 //400395427
 
-package minSpanningTree;
+package shortestPaths;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 public class Graph {
     public static final int infinity = 10000; //logical infinity
@@ -69,27 +70,41 @@ public class Graph {
 
     public String dijkstraSP(int i, int j){
         MinBinHeap heap = new MinBinHeap(this, i);
+        String sP = "";
+        Edge e;
+        Vertex u, topOfStack;
+        int weight = 0;
 
-        while (heap.size != 0) { // Loop until all vertices are included in the MST
+        while (heap.size != 0) { // Loop until all vertices are in the cloud
             u = heap.extractMin(); // Extract the vertex with the minimum key
             u.isInQ = false; // Mark the vertex as not in the queue (included in MST)
             e = adj[u.index]; // Start with the first edge in u's adjacency list
     
             while (e != null) { // Loop through all edges in u's adjacency list
-                if(e.endPoint.isInQ && e.weight < e.endPoint.key){
-                    e.endPoint.prev = u; // Update the predecessor of the adjacent vertex
-                    heap.decreaseKey(e.endPoint.heapIndex, e.weight); // Decrease the key to the edge weight
-                }
+                relaxEdge(u, e);
                 e = e.next; // Move to the next edge in the list
             }
-    
-            if (u.prev != null) // If u is not the starting vertex, add it to the MST string
-                MST += "(v" + u.index + " , v" + u.prev.index + "), ";
         }
-    
-        return MST; // Return the MST string representation
 
-        return "";
+        //Below built-in methods are purely for output
+        ArrayList<Vertex> stack = new ArrayList<Vertex>();
+        u = v[j];
+
+        while (u != null) {
+            stack.add(u);
+            u = u.prev;
+        }
+
+        while (!stack.isEmpty()) {
+            topOfStack = stack.get(stack.size() - 1);
+            sP += topOfStack + ", ";
+            stack.remove(stack.size() - 1);
+            weight += topOfStack.key;
+        }
+
+        sP += "weight: " + String.valueOf(weight);
+
+        return sP;
     }
     
     public String bellmanFordSP(int i, int j){
@@ -101,7 +116,7 @@ public class Graph {
     }
 
     Vertex[] topologicalSort(){
-
+        return null;
     }
 
     public String shortestPath(int i, int j){
@@ -114,9 +129,11 @@ public class Graph {
     }
 
 
-    private void relaxEdge(int i, Edge e){
-        if (v[i].key + e.weight < e.endPoint.key)
-            e.endPoint.key = v[i].key + e.weight;
+    private void relaxEdge(Vertex u, Edge e){
+        if (u.key + e.weight < e.endPoint.key){
+            e.endPoint.key = u.key + e.weight;
+            e.endPoint.prev = u;
+        }
     }
 
     //adjMatrix(): returns a two-dimensional array that represents

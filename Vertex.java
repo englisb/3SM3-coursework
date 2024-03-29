@@ -1,4 +1,4 @@
-package minSpanningTree;
+package shortestPaths;
 
 public class Vertex{
     Vertex prev; //previous vertex in MST (variable v.p from lecture notes)
