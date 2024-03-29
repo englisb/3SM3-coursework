@@ -46,12 +46,6 @@ public class Graph {
             edge1 = new Edge(adj[end1], vrtx, w);
             adj[end1] = edge1;
             v[end2] = vrtx; // Update the vertex array
-    
-            // Repeat the process for the opposite direction to maintain the undirected nature
-            vrtx = v[end1] == null ? new Vertex(end1) : v[end1];
-            edge2 = new Edge(adj[end2], vrtx, w);
-            adj[end2] = edge2;
-            v[end1] = vrtx; // Update the vertex array
         } // Loop ends when there are no more edges to read
     
         input.close(); // Close the scanner
@@ -73,21 +67,9 @@ public class Graph {
     } // End of method
     
 
-    //minSTPrim(int r): finds a minimum spanning tree using Prim’s algorithm
-    //implemented with a min-heap, starting at vertex v[r];
-    //returns a string that lists all edges in the MST,
-    //in the order they were found; see the output of the test class
-    //for clarification on the format of the string;
-    //you may assume that r is a valid index in the vertex array
-    //and that the graph is connected
-    public String minSTPrim (int r) {
-        MinBinHeap heap = new MinBinHeap(this, r); // Initialize the heap with the graph and root vertex r
-        String MST = "MST: "; // Start building the MST string representation
-        Edge e;
-        Vertex u;
-    
-        v[r].key = 0; // Set the key of the starting vertex to 0
-      
+    public String dijkstraSP(int i, int j){
+        MinBinHeap heap = new MinBinHeap(this, i);
+
         while (heap.size != 0) { // Loop until all vertices are included in the MST
             u = heap.extractMin(); // Extract the vertex with the minimum key
             u.isInQ = false; // Mark the vertex as not in the queue (included in MST)
@@ -106,8 +88,36 @@ public class Graph {
         }
     
         return MST; // Return the MST string representation
-    }//end method
+
+        return "";
+    }
     
+    public String bellmanFordSP(int i, int j){
+        return "";
+    }
+
+    public String dagSP(int i, int j){
+        return "";
+    }
+
+    Vertex[] topologicalSort(){
+
+    }
+
+    public String shortestPath(int i, int j){
+        int weight = 0;
+        String sP = "";
+
+
+        sP += "weight: " + String.valueOf(weight);
+        return null;
+    }
+
+
+    private void relaxEdge(int i, Edge e){
+        if (v[i].key + e.weight < e.endPoint.key)
+            e.endPoint.key = v[i].key + e.weight;
+    }
 
     //adjMatrix(): returns a two-dimensional array that represents
     //the adjacency matrix of the graph
