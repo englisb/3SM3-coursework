@@ -2,9 +2,6 @@ package lab5;
 
 import java.util.Scanner;
 
-/**
- * KnapsackGreedy
- */
 public class KnapsackGreedy {
     public int n;
     public int target, currWeight;
@@ -43,59 +40,65 @@ public class KnapsackGreedy {
     
     public static String fractional(String input){
         KnapsackGreedy ks = new KnapsackGreedy(input);
-        int sMax;
-        String res = "";
+        int totalValue = 0;
+        int totalWeight = 0;
 
-        while (!ks.heap.isEmpty()) {
-            sMax = ks.heap.extractMaxIndex();
-
-            if (ks.currWeight == 0) {
-                ks.ind[sMax] = 0;
-            }
-
-            else if (ks.currWeight - ks.value[sMax] >= 0) {
+        while (!ks.heap.isEmpty() && ks.currWeight > 0) {
+            int sMax = ks.heap.extractMaxIndex();
+            if (ks.weight[sMax] <= ks.currWeight) {
                 ks.ind[sMax] = 1;
-                ks.currWeight -= ks.value[sMax];
-            }
-            else{
-                ks.ind[sMax] = (double) ks.currWeight / ks.value[sMax];
+                ks.currWeight -= ks.weight[sMax];
+                totalValue += ks.value[sMax];
+                totalWeight += ks.weight[sMax];
+            } else {
+                double fraction = (double) ks.currWeight / ks.weight[sMax];
+                ks.ind[sMax] = fraction;
+                totalValue += ks.value[sMax] * fraction;
+                totalWeight += ks.currWeight;
                 ks.currWeight = 0;
             }
         }
 
+        // Construct output
+        StringBuilder res = new StringBuilder();
         for (int i = 1; i < ks.ind.length; i++) {
-            res += String.valueOf(ks.ind[i]) + ", ";
+            res.append(String.format("%.2f", ks.ind[i])).append(", ");
         }
-        
-        return res;
+
+        // Append total value and weight
+        res.append(String.format("total value = %d, total weight = %d", totalValue, totalWeight));
+
+        return res.toString();
     }
 
 
     public static String greedy01(String input){
         KnapsackGreedy ks = new KnapsackGreedy(input);
-        int sMax;
-        String res = "";
+        int totalValue = 0;
+        int totalWeight = 0;
 
         while (!ks.heap.isEmpty()) {
-            sMax = ks.heap.extractMaxIndex();
-
-            if (ks.currWeight == 0) {
-                ks.ind[sMax] = 0;
-            }
-
-            else if (ks.currWeight - ks.value[sMax] >= 0) {
+            int sMax = ks.heap.extractMaxIndex();
+            if (ks.weight[sMax] <= ks.currWeight) {
                 ks.ind[sMax] = 1;
-                ks.currWeight -= ks.value[sMax];
-            }
-            else{
-                ks.ind[sMax] = 0;
+                ks.currWeight -= ks.weight[sMax];
+                totalValue += ks.value[sMax];
+                totalWeight += ks.weight[sMax];
+            } else {
+                ks.ind[sMax] = 0; // Not included, no fractional part
             }
         }
 
+        // Construct output at the end
+        StringBuilder res = new StringBuilder();
         for (int i = 1; i < ks.ind.length; i++) {
-            res += String.valueOf(ks.ind[i]) + ", ";
+            res.append((int) ks.ind[i]).append(", ");
         }
-        
-        return res;
+
+        // Append total value and weight
+        res.delete(res.length() - 2, res.length())
+           .append(String.format(", total value = %d, total weight = %d", totalValue, totalWeight));
+
+        return res.toString();
     }
 }
