@@ -42,7 +42,23 @@ public class KnapsackDP {
 
     public static String recMemo(String s){
         String res = "";
-        KnapsackGreedy ks = new KnapsackGreedy(s);
+        KnapsackDP ks = new KnapsackDP(s);
+        int dynamicWeight, aboveWeight;
+
+        for (int i = 0; i < ks.num; i++) {
+            for (int w = 0; w <= ks.targetWeight; w++) {
+                if (i == 0 || w == 0) {
+                    ks.totalValue[i][w] = 0;
+                    ks.totalWeight[i][w] = 0;
+                } else if (ks.weight[i] <= w) {
+                    dynamicWeight = ks.value[i] + ks.totalValue[i - 1][w - ks.weight[i]];
+                    aboveWeight = ks.totalValue[i-1][w];
+                    ks.totalValue[i][w] = dynamicWeight > aboveWeight? dynamicWeight : aboveWeight;
+                } else {
+                    ks.totalValue[i][w] = ks.totalValue[i-1][w];
+                }
+            }
+        }
 
 
         return res;
