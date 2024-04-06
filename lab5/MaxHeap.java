@@ -18,24 +18,21 @@ public class MaxHeap {
     }
 
     private void heapifyUp(int index) {
-        while (index > 0) {
-            int parentIndex = (index - 1) / 2;
-            if (ratios[heap[index]] > ratios[heap[parentIndex]]) {
-                // Swap
-                int temp = heap[index];
-                heap[index] = heap[parentIndex];
-                heap[parentIndex] = temp;
-                index = parentIndex;
-            } else {
-                break;
-            }
+        int parentIndex = index / 2;
+        while (index > 1 && ratios[heap[index]] > ratios[heap[parentIndex]]) {
+            // Swap
+            int temp = heap[index];
+            heap[index] = heap[parentIndex];
+            heap[parentIndex] = temp;
+            index = parentIndex;
+            parentIndex = index / 2;
         }
     }
 
     private void insert(int index) {
+        size++;
         heap[size] = index;
         heapifyUp(size);
-        size++;
     }
 
     private void heapifyDown(int index) {
@@ -67,7 +64,7 @@ public class MaxHeap {
         if (size == 0) 
             return -1;
         int maxIndex = heap[1];
-        heap[1] = heap[size - 1];
+        heap[1] = heap[size];
         size--;
         heapifyDown(1);
         return maxIndex;

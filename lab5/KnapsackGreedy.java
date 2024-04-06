@@ -8,7 +8,8 @@ import java.util.Scanner;
 public class KnapsackGreedy {
     public int n;
     public int target, currWeight;
-    public int[] ind, value, weight;
+    public int[] value, weight;
+    public double[] ind;
     MaxHeap heap;
 
     KnapsackGreedy(String input){
@@ -19,7 +20,7 @@ public class KnapsackGreedy {
         //+ 1 is to 1-index the array
         value = new int[(input.split(" ").length - 2) / 2 + 1];
         weight = new int[(input.split(" ").length - 2) / 2 + 1];
-        ind = new int[(input.split(" ").length - 2) / 2 + 1];
+        ind = new double[(input.split(" ").length - 2) / 2 + 1];
         
         int val, w;
 
@@ -28,7 +29,7 @@ public class KnapsackGreedy {
         target = str.nextInt(); // Read the target weight
         currWeight = target;
 
-        for (int i = 1; i <= value.length; i++) {
+        for (int i = 1; i <= value.length && str.hasNext(); i++) {
             val = str.nextInt();
             w = str.nextInt();
             value[i] = val;
@@ -52,12 +53,12 @@ public class KnapsackGreedy {
                 ks.ind[sMax] = 0;
             }
 
-            else if (ks.currWeight + ks.value[sMax] >= 0) {
+            else if (ks.currWeight - ks.value[sMax] >= 0) {
                 ks.ind[sMax] = 1;
                 ks.currWeight -= ks.value[sMax];
             }
             else{
-                ks.ind[sMax] = ks.currWeight / ks.value[sMax];
+                ks.ind[sMax] = (double) ks.currWeight / ks.value[sMax];
                 ks.currWeight = 0;
             }
         }
@@ -66,7 +67,7 @@ public class KnapsackGreedy {
             res += String.valueOf(ks.ind[i]) + ", ";
         }
         
-        return "res";
+        return res;
     }
 
 
@@ -82,7 +83,7 @@ public class KnapsackGreedy {
                 ks.ind[sMax] = 0;
             }
 
-            else if (ks.currWeight + ks.value[sMax] >= 0) {
+            else if (ks.currWeight - ks.value[sMax] >= 0) {
                 ks.ind[sMax] = 1;
                 ks.currWeight -= ks.value[sMax];
             }
@@ -95,6 +96,6 @@ public class KnapsackGreedy {
             res += String.valueOf(ks.ind[i]) + ", ";
         }
         
-        return "res";
+        return res;
     }
 }
