@@ -34,28 +34,36 @@ public class KnapsackDP {
         str.close();
     }
 
-    public static String recMemo(String s){
-        String res = "";
-        KnapsackDP ks = new KnapsackDP(s);
-        int dynamicWeight, aboveWeight;
 
-        for (int i = 0; i < ks.num; i++) {
-            for (int w = 0; w <= ks.targetWeight; w++) {
-                if (i == 0 || w == 0) {
-                    ks.totalValue[i][w] = 0;
-                    ks.totalWeight[i][w] = 0;
-                } else if (ks.weight[i] <= w) {
-                    dynamicWeight = ks.value[i] + ks.totalValue[i - 1][w - ks.weight[i]];
-                    aboveWeight = ks.totalValue[i-1][w];
-                    ks.totalValue[i][w] = dynamicWeight > aboveWeight? dynamicWeight : aboveWeight;
-                } else {
-                    ks.totalValue[i][w] = ks.totalValue[i-1][w];
-                }
+    public static String recMemo(String s){
+        KnapsackDP ks = new KnapsackDP(s);
+        
+
+    
+
+        int[] included = new int[n+1]; // 1 or 0 for included or not
+        int outputValue = totalValue[n][targetWeight];
+        int outputWeight = 0;
+        int capacity = targetWeight;
+
+        for (int i = num; i > 0; i--) {
+            // Item is included if totalValue[i][w] is not equal to totalValue[i-1][w]
+            if (totalValue[i][capacity] != totalValue[i-1][capacity]) {
+                included[i] = 1; // Mark the item as included
+                outputWeight += totalWeight[i]; // Add the item's weight to the output weight
+                capacity -= totalWeight[i]; // Decrease the remaining capacity
             }
         }
 
+        // Build the output string
+        StringBuilder sb = new StringBuilder();
+        for (int i = 1; i <= n; i++) {
+            sb.append(included[i]).append(", ");
+        }
+        sb.append("total value = ").append(totalValue)
+            .append(", total weight = ").append(totalWeight);
 
-        return res;
+        return sb.toString();
     }
 
     public static String nonRec(String s){
@@ -90,6 +98,32 @@ public class KnapsackDP {
             }
         }
 
+
+        int[] included = new int[n+1]; // 1 or 0 for included or not
+        int outputValue = totalValue[n][targetWeight];
+        int outputWeight = 0;
+        int capacity = targetWeight;
+
+        for (int i = num; i > 0; i--) {
+            // Item is included if totalValue[i][w] is not equal to totalValue[i-1][w]
+            if (totalValue[i][capacity] != totalValue[i-1][capacity]) {
+                included[i] = 1; // Mark the item as included
+                outputWeight += totalWeight[i]; // Add the item's weight to the output weight
+                capacity -= totalWeight[i]; // Decrease the remaining capacity
+            }
+        }
+
+        // Build the output string
+        StringBuilder sb = new StringBuilder();
+        for (int i = 1; i <= n; i++) {
+            sb.append(included[i]).append(", ");
+        }
+        sb.append("total value = ").append(totalValue)
+            .append(", total weight = ").append(totalWeight);
+
+        return sb.toString();
+
+        /*
         // Backtrack to find which items were included in the optimal solution
         StringBuilder res = new StringBuilder();
         for (int i = ks.num, w = ks.targetWeight; i > 0 && w >= 0; i--) {
@@ -110,5 +144,6 @@ public class KnapsackDP {
         resultString += ", total value = " + ks.totalValue[ks.num][ks.targetWeight] + 
                         ", total weight = " + ks.totalWeight[ks.num][ks.targetWeight];
         return resultString;
+        */
     }
 }
