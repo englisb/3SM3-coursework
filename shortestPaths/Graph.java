@@ -70,10 +70,10 @@ public class Graph {
 
     public String dijkstraSP(int i, int j){
         MinBinHeap heap = new MinBinHeap(this, i);
-        String sP = "";
+        String sP = "path: ";
         Edge e;
-        Vertex u, topOfStack;
-        int weight = 0;
+        Vertex u;
+        int weight;
 
         //If the starting vertex has no edges
 		if (adj[v[i].index] == null)
@@ -90,26 +90,22 @@ public class Graph {
             }
         }
 
-        //Below built-in methods are purely for output
-        ArrayList<Vertex> stack = new ArrayList<Vertex>();
-        u = v[j];
+        //Output
+		Vertex endVertex = v[j];
+		weight = endVertex.key;
 
-        //TODO for all the stack business need to check for when no path exists (u.prev == null)
-        while (u != v[i]) {
-            stack.add(u);
-            u = u.prev;
+		//Prints vertices that were visited
+		if (endVertex.prev == null)
+            return null;
+
+        while (endVertex != null) {
+            sP += "v" + endVertex.index + ", ";
+            endVertex = endVertex.prev;
         }
 
-        while (!stack.isEmpty()) {
-            topOfStack = stack.get(stack.size() - 1);
-            sP += topOfStack + ", ";
-            stack.remove(stack.size() - 1);
-            weight += topOfStack.key;
-        }
+		sP += "weight: " + String.valueOf(weight);
 
-        sP += "weight: " + String.valueOf(weight);
-
-        return sP;
+		return sP;
     }
     
     public String bellmanFordSP(int i, int j){
@@ -134,7 +130,7 @@ public class Graph {
             }
         }
         
-        //Below built-in methods are purely for output
+        //Output
         ArrayList<Vertex> stack = new ArrayList<Vertex>();
         u = v[j];
         
@@ -204,7 +200,7 @@ public class Graph {
         int[] indegreeCount = new int[v.length];
         int in, nextIndexInSort = 0, i, adjVertexIndex;
         Edge e;
-        Queue q = new Queue(this);
+        Queue q = new Queue(this.size);
 
         for (i = 0; i < adj.length; i++) {
             e = adj[i];
@@ -217,7 +213,7 @@ public class Graph {
         for (i = 0; i < indegreeCount.length; i++) {
             in = indegreeCount[i]; 
             if (in == 0) {
-                q.enqueue(i);
+                q.enqueue(v[i]);
                 v[i].isInQ = true;
             }
             else if(i == indegreeCount.length)
@@ -227,20 +223,20 @@ public class Graph {
 
         while (!q.isEmpty()) {
             i = 0;
-            nextIndexInSort = q.dequeue();
+            nextIndexInSort = q.dequeue().index;
             e = adj[nextIndexInSort];
 
             while(e != null){
                 adjVertexIndex = e.endPoint.index;
                 indegreeCount[adjVertexIndex]--;
                 if (!v[adjVertexIndex].isInQ && indegreeCount[adjVertexIndex] == 0) {
-                    q.enqueue(adjVertexIndex);
+                    q.enqueue(v[adjVertexIndex]);
                 }
             }
 
             sortedVertices[i] = v[nextIndexInSort];
         }
-        
+        return sortedVertices;
     }
 
     public String shortestPath(int i, int j){

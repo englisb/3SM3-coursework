@@ -11,15 +11,20 @@ public class MinBinHeap {
     public MinBinHeap(Graph g, int r) {
         // Select the root vertex based on given index r and set its key to 0
         Vertex key0Vertex = g.v[r];
-        size = g.v.length; // Set heap size to match the number of vertices in the graph
-        heap = new Vertex[size + 1]; // Allocate the heap array with one extra space for ease of indexing (1-based)
-        g.v[r].key = 0; // Set the key of the root vertex to 0
+        size = 1;
+        heap = new Vertex[g.size + 1]; // Allocate the heap array with one extra space for ease of indexing (1-based)
+        key0Vertex.key = 0; // Set the key of the root vertex to 0
+
+        heap[1] = key0Vertex;
 
         // Initialize the heap with graph vertices and set their initial heapIndex
-        for (int i = 0; i < g.v.length; i++) {
-            heap[i + 1] = g.v[i]; // Copy vertices into heap, starting at index 1 for 1-based indexing
-            heap[i + 1].heapIndex = i + 1; // Set heapIndex for each vertex to match its position in the heap
-        }
+        for (int i = 0; i < g.size; i++) {
+			if (i != r) {
+				size++;
+				heap[size] = g.v[i];
+				g.v[i].heapIndex = size;
+			}
+		}
 
         // Place the root vertex at the start of the heap and adjust heapIndex accordingly
         key0Vertex.heapIndex = 1; // Ensure the root vertex has heapIndex 1
