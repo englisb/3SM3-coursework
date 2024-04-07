@@ -37,8 +37,8 @@ public class MaxHeap {
 
     private void heapifyDown(int index) {
         while (index < size) {
-            int leftChildIndex = 2 * index + 1;
-            int rightChildIndex = 2 * index + 2;
+            int leftChildIndex = 2 * index;
+            int rightChildIndex = 2 * index + 1;
             int largestIndex = index;
 
             if (leftChildIndex < size && ratios[heap[leftChildIndex]] > ratios[heap[largestIndex]]) {

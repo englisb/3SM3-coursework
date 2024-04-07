@@ -10,23 +10,19 @@ public class KnapsackGreedy {
     MaxHeap heap;
 
     KnapsackGreedy(String input){
-        //splits input string at spaces to create array of integers
-        //then subtracts 2 from the length (n and target)
-        //then divides that by 2 to account for 2 integers (v and w) per item
-        //result is number of items
-        //+ 1 is to 1-index the array
-        value = new int[(input.split(" ").length - 2) / 2 + 1];
-        weight = new int[(input.split(" ").length - 2) / 2 + 1];
-        ind = new double[(input.split(" ").length - 2) / 2 + 1];
-        
-        int val, w;
-
         Scanner str = new Scanner(input);
         n = str.nextInt(); // Read the number of items
         target = str.nextInt(); // Read the target weight
         currWeight = target;
 
-        for (int i = 1; i <= value.length && str.hasNext(); i++) {
+        value = new int[n + 1];
+        weight = new int[n + 1];
+        ind = new double[n + 1];
+        
+        int val, w;
+
+
+        for (int i = 1; i < value.length && str.hasNext(); i++) {
             val = str.nextInt();
             w = str.nextInt();
             value[i] = val;
@@ -50,7 +46,8 @@ public class KnapsackGreedy {
                 ks.currWeight -= ks.weight[sMax];
                 totalValue += ks.value[sMax];
                 totalWeight += ks.weight[sMax];
-            } else {
+            }
+            else {
                 double fraction = (double) ks.currWeight / ks.weight[sMax];
                 ks.ind[sMax] = fraction;
                 totalValue += ks.value[sMax] * fraction;
@@ -96,8 +93,7 @@ public class KnapsackGreedy {
         }
 
         // Append total value and weight
-        res.delete(res.length() - 2, res.length())
-           .append(String.format(", total value = %d, total weight = %d", totalValue, totalWeight));
+        res.append(String.format("total value = %d, total weight = %d", totalValue, totalWeight));
 
         return res.toString();
     }
