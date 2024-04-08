@@ -3,7 +3,6 @@
 
 package shortestPaths;
 
-import java.util.ArrayList;
 import java.util.Scanner;
 public class Graph {
     public static final int infinity = 10000; //logical infinity
@@ -33,7 +32,10 @@ public class Graph {
         // Variables to store edge information
         int end1, end2, w;
         Edge edge1;
-        Vertex vrtx;
+
+        //create vertices
+		for (int i = 0; i < size; i++)
+			v[i] = new Vertex(i);
     
         while(input.hasNext()) {
             // Read next edge's information
@@ -41,12 +43,10 @@ public class Graph {
             end2 = input.nextInt(); // Second vertex of the edge
             w = input.nextInt(); // Weight of the edge
     
-            // Create or retrieve the second vertex of the edge
-            vrtx = v[end2] == null ? new Vertex(end2) : v[end2];
+        
             // Create an edge and insert it at the beginning of end1's adjacency list
-            edge1 = new Edge(adj[end1], vrtx, w);
+            edge1 = new Edge(adj[end1], v[end2], w);
             adj[end1] = edge1;
-            v[end2] = vrtx; // Update the vertex array
         } // Loop ends when there are no more edges to read
     
         input.close(); // Close the scanner
@@ -67,13 +67,20 @@ public class Graph {
         return s; // Return the string representation of all adjacency lists
     } // End of method
     
-
+    // Time Complexity: O((V + E) log V) due to the use of a min heap (MinBinHeap) for vertex selection.
+    // Space Complexity: O(V), for the heap structure in addition to the graph's storage.
     public String dijkstraSP(int i, int j){
         MinBinHeap heap = new MinBinHeap(this, i);
-        String sP = "path: ";
+        String sP = "";
         Edge e;
         Vertex u;
         int weight;
+
+        for (int k = 0; k < size; k++) {
+            v[k].key = infinity;
+            v[k].prev = null;
+            v[k].isInQ = true;
+        }
 
         //If the starting vertex has no edges
 		if (adj[v[i].index] == null)
@@ -85,7 +92,10 @@ public class Graph {
             e = adj[u.index]; // Start with the first edge in u's adjacency list
     
             while (e != null) { // Loop through all edges in u's adjacency list
-                relaxEdge(u, e);
+                if (e.endPoint.isInQ && u.key + e.weight < e.endPoint.key){
+                    heap.decreaseKey(e.endPoint.heapIndex, u.key + e.weight);
+                    e.endPoint.prev = u;
+                }
                 e = e.next; // Move to the next edge in the list
             }
         }
@@ -99,108 +109,135 @@ public class Graph {
             return null;
 
         while (endVertex != null) {
-            sP += "v" + endVertex.index + ", ";
+            sP = "v" + endVertex.index + ", " + sP;
             endVertex = endVertex.prev;
         }
-
-		sP += "weight: " + String.valueOf(weight);
+        sP = "path: " + sP + "weight: " + weight;
 
 		return sP;
     }
     
+    // Time Complexity: O(VE), iterates through all vertices for each edge.
+    // Space Complexity: O(V), no extra space needed besides the graph representation.
     public String bellmanFordSP(int i, int j){
-        MinBinHeap heap = new MinBinHeap(this, i);
         String sP = "";
-        Edge edge;
-        Vertex u, topOfStack;
-        int weight = 0;
+        Vertex endVertex;
+        int weight;
 
-        for (int k = 0; k < adj.length; k++) {
-            edge = adj[k];
-            while (edge.next != null) {
-                relaxEdge(v[k], edge);
-            }
+        for (int k = 0; k < size; k++) {
+            v[k].key = infinity;
+            v[k].prev = null;
+            v[k].isInQ = true;
         }
-
-        for (int k = 0; k < adj.length; k++) {
-            edge = adj[k];
-            while (edge.next != null) {
-                if (v[k].key + edge.weight < edge.endPoint.key)
-                    return "negative-weight cycle!";
-            }
-        }
-        
-        //Output
-        ArrayList<Vertex> stack = new ArrayList<Vertex>();
-        u = v[j];
-        
-        while (u != v[i]) {
-            stack.add(u);
-            u = u.prev;
-        }
-
-        stack.add(u);
-        
-        while (!stack.isEmpty()) {
-            topOfStack = stack.get(stack.size() - 1);
-            sP += topOfStack + ", ";
-            stack.remove(stack.size() - 1);
-            weight += topOfStack.key;
-        }
-        
-        sP += "weight: " + String.valueOf(weight);
-
-        return sP;
-    }
-
-    public String dagSP(int i, int j){
-        String sP = "";
-        Edge edge;
-        Vertex u, topOfStack;
-        int weight = 0;
-
-        //If the starting vertex has no edges
-		if (adj[v[i].index] == null)
-            return null;
 
         v[i].key = 0;
-
-        for (int k = i; k < adj.length - 2; k++) {
-            edge = adj[k];
-            while (edge.next != null) {
-                relaxEdge(v[k], edge);
+        Edge e;
+        for (int m = 1; m <= size - 1; m++) {
+            for (int n = 0; n < size; n++) {
+                e = adj[n];
+                while (e != null) {
+                    if (v[n].key + e.weight < e.endPoint.key) {
+                        e.endPoint.key = v[n].key + e.weight;
+                        e.endPoint.prev = v[n];
+                    }
+                    e = e.next;
+                }
             }
         }
 
-        //Below built-in methods are purely for output
-        ArrayList<Vertex> stack = new ArrayList<Vertex>();
-        u = v[j];
+        for (int m = 0; m < size; m++) {
+            e = adj[m];
+            while (e != null) {
+                if (v[m].key + e.weight < e.endPoint.key) {
+                    return "negative-weight cycle!";
+                }
+                e = e.next;
+            }
+        }
+        
+        
+        //Output
+        endVertex = v[j];
+        weight = endVertex.key;
 
-        while (u != v[i]) {
-            stack.add(u);
-            u = u.prev;
+        if (endVertex.prev == null)
+            return null;
+
+        while (endVertex != null) {
+            sP = "v" + endVertex.index + ", " + sP;
+            endVertex = endVertex.prev;
         }
 
-        stack.add(u);
-
-        while (!stack.isEmpty()) {
-            topOfStack = stack.get(stack.size() - 1);
-            sP += topOfStack + ", ";
-            stack.remove(stack.size() - 1);
-            weight += topOfStack.key;
-        }
-
-        sP += "weight: " + String.valueOf(weight);
-
+        sP = "path: " + sP + "weight: " + weight;
         return sP;
     }
 
+    // Time Complexity: O(V+E) for topological sort plus O(V+E) for the shortest path calculation, simplifies to O(V+E).
+    // Space Complexity: O(V), for the additional array to store the topological order.
+    public String dagSP(int i, int j){
+        Vertex[] topVerts = topologicalSort();
+        int weight;
+        String sP = "";
+
+        if (topVerts == null) {
+            return "Not acyclic";
+        }
+        
+        int beginning = i;
+        for (int k = 0; k < size; k++) {
+            v[k].key = infinity;
+            v[k].prev = null;
+            v[k].isInQ = true;
+            if (topVerts[k].index == i) {
+                beginning = k;
+            }
+        }
+        
+        v[i].key = 0;
+        Vertex nextVertex, endVertex;
+        Edge edge;
+        
+        for (int x = beginning; x <= size - 2; x++) {
+            nextVertex = topVerts[x];
+            edge = adj[nextVertex.index];
+            while (edge != null) {
+                if (nextVertex.key + edge.weight < edge.endPoint.key) {
+                    edge.endPoint.key = nextVertex.key + edge.weight;
+                    edge.endPoint.prev = nextVertex;
+                }
+                edge = edge.next;
+            }
+        }
+
+        endVertex = v[j];
+        weight = endVertex.key;
+
+        if (endVertex.prev == null)
+            return null;
+
+        while (endVertex != null) {
+            sP = "v" + endVertex.index + ", " + sP;
+            endVertex = endVertex.prev;
+        }
+
+        sP = "path: " + sP + "weight: " + weight;
+        return sP;
+    }
+
+    // Time Complexity: O(V+E), as each vertex and edge is visited once.
+    // Space Complexity: O(V), for the sortedVertices array and indegreeCount array.
     Vertex[] topologicalSort(){
         Vertex []sortedVertices = new Vertex[v.length];
         int[] indegreeCount = new int[v.length];
         int in, nextIndexInSort = 0, i, adjVertexIndex;
         Edge e;
         Queue q = new Queue(this.size);
+
+        for (int k = 0; k < size; k++) {
+            v[k].key = infinity;
+            v[k].prev = null;
+            v[k].isInQ = true;
+        }
 
         for (i = 0; i < adj.length; i++) {
             e = adj[i];
@@ -246,14 +283,6 @@ public class Graph {
 
         sP += "weight: " + String.valueOf(weight);
         return null;
-    }
-
-
-    private void relaxEdge(Vertex u, Edge e){
-        if (u.key + e.weight < e.endPoint.key){
-            e.endPoint.key = u.key + e.weight;
-            e.endPoint.prev = u;
-        }
     }
 
     //adjMatrix(): returns a two-dimensional array that represents
